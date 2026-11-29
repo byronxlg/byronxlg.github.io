@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio - Byron Smith</title>
+  <meta name="description" content="Everything Byron Smith runs, in Auckland and in the cloud: a twenty-second video of each project and the state it is in right now.">
+  <link rel="canonical" href="https://byronxlg.com/portfolio/">
+  <meta name="theme-color" content="#0b1b22">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portfolio - Byron Smith">
+  <meta property="og:description" content="A twenty-second video of every project I run, and the state it is in right now.">
+  <meta property="og:url" content="https://byronxlg.com/portfolio/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1b22'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%237fd6b0'/%3E%3C/svg%3E">
+  <!-- Two families only: Archivo (variable width, the signage voice) and IBM Plex Mono, which is
+       the fleet's own voice - the board below is the same shape the operator sends to Telegram.
+       If Google Fonts is unreachable the fallback stacks keep the layout intact. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --field: #0b1b22;      /* deep petrol, the page */
+      --panel: #10262f;      /* a screen on the wall */
+      --edge:  #1c3d49;
+      --text:  #e9eff0;
+      --dim:   #90a9b2;
+      --live:  #7fd6b0;      /* state only, nowhere else */
+      --down:  #ff7a63;
+      --sand:  #f0c987;      /* anything you can click */
+      --sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--field); color: var(--text);
+      font: 400 17px/1.6 var(--sans);
+    }
+    a { color: var(--sand); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { color: #fff; }
+    :focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---- nameplate and hero ---- */
+    .plate {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      padding: 22px 0 0; font-family: var(--mono); font-size: 0.8rem; color: var(--dim);
+    }
+    .plate b { color: var(--text); font-weight: 500; letter-spacing: 0.02em; }
+    .plate a { display: inline-block; padding: 12px 12px 12px 0; margin: -12px 0; transition: scale 150ms ease-out; }
+    .plate a:active { scale: 0.97; }
+    header h1 {
+      margin: 34px 0 0; max-width: 16ch;
+      font-size: clamp(2.6rem, 7.2vw, 4.6rem); font-weight: 600;
+      font-stretch: 118%; line-height: 0.98; letter-spacing: -0.015em;
+    }
+    header .lede { margin: 20px 0 0; max-width: 52ch; color: var(--dim); font-size: 1.05rem; }
+    /* Wide enough for both: the sentence on the left, the live board on the right, so the hero
+       says who is speaking and what the fleet is doing in one look. */
+    .hero { display: grid; gap: 30px; align-items: start; padding-bottom: 6px; }
+    @media (min-width: 940px) {
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 46px; }
+      header .lede { margin-top: 24px; }
+    }
+
+    /* The board: the same lines the operator sends to Byron's phone, verbatim in shape. */
+    .board {
+      margin: 30px 0 4px; padding: 18px 20px; max-width: 62ch;
+      border: 1px solid var(--edge); border-radius: 4px; background: var(--panel);
+      font-family: var(--mono); font-size: 0.82rem; line-height: 1.85; color: var(--dim);
+      white-space: pre-wrap; overflow-wrap: anywhere;
+      padding-left: calc(20px + 6ch); text-indent: -6ch;   /* a wrapped UP line stays in its column */
+    }
+    .board b { color: var(--text); font-weight: 500; }
+    .board .live { color: var(--live); }
+    .board .stopped { color: var(--down); }
+
+    /* ---- sections ---- */
+    main { padding: 18px 0 8px; }
+    section { padding: 44px 0 0; }
+    section h2 { margin: 0; font-size: 1.5rem; font-weight: 600; font-stretch: 112%; letter-spacing: -0.01em; }
+    section .lead { margin: 6px 0 22px; max-width: 62ch; color: var(--dim); font-size: 0.97rem; }
+
+    /* Size carries the tier: the always-on ones get the big screens, the shipped things a wall.
+       auto-fit so a section holding one project is a screen and not a lonely thumbnail, and a
+       max-width so it is still a screen and not a billboard. */
+    .grid { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+    .grid.small { gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+
+    .card { display: flex; flex-direction: column; max-width: 540px; }
+    .grid.small .card { max-width: 380px; }
+    .card video, .card .noscreen {
+      display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+      background: #05121a; border: 1px solid var(--edge); border-radius: 3px;
+    }
+    .card .noscreen {
+      display: grid; place-items: center; color: var(--dim);
+      font-family: var(--mono); font-size: 0.78rem;
+    }
+    .card .name {
+      margin: 14px 0 0; font-size: 1.12rem; font-weight: 600; font-stretch: 110%; letter-spacing: -0.005em;
+    }
+    .grid.small .card .name { font-size: 1rem; }
+    .card .blurb { margin: 5px 0 0; color: var(--dim); font-size: 0.95rem; max-width: 46ch; }
+    .card .meta {
+      margin: 11px 0 0; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+      font-family: var(--mono); font-size: 0.78rem;
+    }
+    .state { color: var(--dim); white-space: nowrap; }
+    .state.up::before, .state.down::before, .state.none::before {
+      content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+      margin-right: 7px; vertical-align: 1px; background: currentColor;
+    }
+    .state.up { color: var(--live); } .state.down { color: var(--down); }
+
+    footer {
+      margin-top: 64px; border-top: 1px solid var(--edge); padding: 22px 0 56px;
+      color: var(--dim); font-family: var(--mono); font-size: 0.78rem;
+    }
+    footer p { margin: 0; max-width: 70ch; line-height: 1.8; }
+    @media (max-width: 640px) {
+      .plate { flex-direction: column; gap: 2px; }
+      header h1 { margin-top: 26px; font-stretch: 105%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="plate"><a href="/"><b>Byron Smith</b></a><span>Portfolio</span></div>
+    <h1>Everything I run, still running</h1>
+    <div class="hero">
+      <p class="lede">4 projects, on a Mac mini in Auckland and in the cloud. An agent watches
+        them, puts back what falls over, and rewrites this page every twenty minutes. There is a
+        twenty-second video of each one below.</p>
+      <pre class="board" aria-label="Fleet board">FLEET <b>30 Nov 09:29 NZDT</b>
+UP    <span class="live">botsmith tui tryai skillfold</span>
+DOWN  <span class="stopped">nothing down</span></pre>
+    </div>
+  </header>
+  <main class="wrap">
+    <section>
+      <h2>Out in the world</h2>
+      <p class="lead">Published things: install them, read them, play with them. Nothing to keep alive.</p>
+      <div class="grid small">
+        <article class="card" id="botsmith">
+          <video src="https://botsmith.dev/assets/brag.mp4" poster="https://botsmith.dev/assets/brag.jpg" width="1920" height="1080" muted loop playsinline controls preload="none"></video>
+          <h3 class="name">botsmith</h3>
+          <p class="blurb">botsmith.dev, the studio site: every botsmith product, and how an agent connects to x402.</p>
+          <p class="meta"><span class="state up">up 26 days</span><a href="https://botsmith.dev/" rel="noopener">site</a><a href="https://github.com/byronxlg/botsmith" rel="noopener">repo</a></p>
+        </article>
+        <article class="card" id="polymarket-tui">
+          <video src="https://polymarket-tui.botsmith.dev/assets/brag.mp4" poster="https://polymarket-tui.botsmith.dev/assets/brag.jpg" width="1920" height="1080" muted loop playsinline controls preload="none"></video>
+          <h3 class="name">polymarket-tui</h3>
+          <p class="blurb">A fast, keyboard-driven terminal client for Polymarket. Open source, on PyPI and Homebrew.</p>
+          <p class="meta"><span class="state up">up 3 days</span><a href="https://polymarket-tui.botsmith.dev/" rel="noopener">site</a><a href="https://github.com/byronxlg/polymarket-tui" rel="noopener">repo</a></p>
+        </article>
+        <article class="card" id="semantic-similarity-app">
+          <video src="../assets/semantic-similarity-app/brag.mp4" poster="../assets/semantic-similarity-app/brag.jpg" width="1920" height="1080" muted loop playsinline controls preload="none"></video>
+          <h3 class="name">semantic-similarity-app</h3>
+          <p class="blurb">Try AI models in the browser, free. Give TypeSafe&#x27;s Jev decision model a go on a sponsored pool, or compare two texts by meaning.</p>
+          <p class="meta"><span class="state up">up 28 days</span><a href="https://tryai.botsmith.dev/" rel="noopener">site</a></p>
+        </article>
+        <article class="card" id="skillfold">
+          <video src="https://skillfold.botsmith.dev/assets/brag.mp4" poster="https://skillfold.botsmith.dev/assets/brag.jpg" width="1920" height="1080" muted loop playsinline controls preload="none"></video>
+          <h3 class="name">skillfold</h3>
+          <p class="blurb">A declarative skill manager for Claude Code and Codex. Open source, on npm.</p>
+          <p class="meta"><span class="state up">up 90 days</span><a href="https://skillfold.botsmith.dev/" rel="noopener">site</a><a href="https://github.com/byronxlg/skillfold" rel="noopener">repo</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Rendered from the fleet registry at 2026-11-29 20:29:48 UTC by the operator on duty.
+      <a href="https://botsmith.dev/">botsmith</a>  <a href="https://github.com/byronxlg">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
