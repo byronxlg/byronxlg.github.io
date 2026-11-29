@@ -83,6 +83,13 @@
     ul { margin: 0; padding: 0; list-style: none; }
     li { margin: 12px 0 0; }   /* values, not headings: regular weight */
     .nb { white-space: nowrap; }
+    /* ---- judge: one line, the same weight as a certification; the link is the thumb target ---- */
+    .ask { margin: 4px 0 -10px; color: var(--dim); }
+    .ask a {
+      display: inline-flex; align-items: center; min-height: 48px; margin-right: 10px;
+      font-weight: 500; transition: scale 150ms ease-out;
+    }
+    .ask a:active { scale: 0.97; }
     main { padding-bottom: 72px; }
 
     @media (min-width: 720px) {
@@ -93,7 +100,7 @@
       dl { display: grid; grid-template-columns: 13rem 1fr; column-gap: 24px; }
       dd { margin-top: 16px; }
     }
-    @media (prefers-reduced-motion: reduce) { nav a { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { nav a, .ask a { transition: none; } }
   </style>
 </head>
 <body>
@@ -109,6 +116,10 @@
     </nav>
   </header>
   <main class="wrap">
+    <section>
+      <h2>Ask me</h2>
+      <p class="ask"><a href="https://judge.byronxlg.com/" rel="noopener">judge</a> My feedback, for a <span class="nb">small fee.</span></p>
+    </section>
     <section>
       <h2>Works with</h2>
       <dl>
