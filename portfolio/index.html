@@ -19,8 +19,12 @@
        (bot msg 2208, "Bands": a band of colour, a huge name, its picture running off the edge).
        One card at a time, smaller than the screen, the next one showing under it.
        Left (swipe, the cross, left arrow): pass. Right (swipe, the heart, right arrow): like.
-       A tap (or up arrow) flips the card (Byron, #19365195: "tapping a card should flip it"):
-       the back is the whole screenshot, what it is, Site and Repo; no video (#19365186). A
+       The front of a card is its title and nothing else; the back has the description, the
+       links and the photos, several of them, and scrolls (Byron, #19365196: "Only show the title
+       on the front of the card. The back has the description and links and a photo";
+       #19365197: "Multiple photos").
+       A tap (or up arrow) flips the card (Byron, #19365195: "tapping a card should flip it");
+       no video (#19365186). A
        second tap turns it back; it can be passed or liked from either side. The round arrow
        takes the last one back. After the last card the liked ones are listed as bands in their
        own colours with their links, and the passed ones as chips with a heart that likes them
@@ -50,12 +54,10 @@
 
     /* ---- a band: the page without script, and the face of a card in the deck ---- */
     .card { display: block; position: relative; padding: 34px 20px; background: var(--band); color: var(--on, var(--ink)); overflow: hidden; }
-    .card small { display: block; font-size: 13px; font-weight: 600; opacity: 0.6; font-variant-numeric: tabular-nums; }
-    .card .name { margin: 6px 0 10px; font-size: clamp(40px, 12.5vw, 56px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; overflow-wrap: anywhere; }
+    .card .name { margin: 0 0 10px; font-size: clamp(40px, 12.5vw, 56px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; overflow-wrap: anywhere; }
     .card .blurb { margin: 0; font-size: 18px; line-height: 1.3; max-width: 30ch; }
-    .card .short { display: none; }
-    .card .shot { display: none; }
-    .card .still { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 22px 0 0; border-radius: 14px; background: #0b1b22; }
+    .card .photos { display: grid; gap: 12px; margin: 22px 0 0; }
+    .card .still { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #0b1b22; object-fit: cover; object-position: left top; }
     .links { display: flex; gap: 10px; margin: 18px 0 0; }
     .links a, .pill {
       display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px;
@@ -80,13 +82,15 @@
     .js .card.front { z-index: 2; }
     .js .card.next { z-index: 1; }
     .js .card.held { cursor: grabbing; }
-    /* The card has two faces and turns about its middle. The front: the name, one sentence and
-       the picture running off the edge. The back: the whole picture, the whole blurb, the links. */
+    /* The card has two faces and turns about its middle. The front: the title, at the foot, the
+       way Tinder sets a name, clear of the stamps. The back: the title small, the description,
+       the links, then the photos one under another; it scrolls, and the photo cut off at the
+       foot is what says so. */
     .turn { position: absolute; inset: 0; transform: perspective(1400px) rotateY(0deg); transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transition: transform 480ms cubic-bezier(0.45, 0, 0.55, 1); }
     .card.flipped .turn { transform: perspective(1400px) rotateY(180deg); }
     .card.now .turn, .card.now .face { transition: none; }
     .face {
-      position: absolute; inset: 0; display: flex; flex-direction: column; padding: 26px 22px 0; overflow: hidden;
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px 22px; overflow: hidden;
       border-radius: 28px; background: var(--band); color: var(--on, var(--ink)); box-shadow: 0 8px 28px #0003;
       backface-visibility: hidden; -webkit-backface-visibility: hidden;
       transition: box-shadow 150ms ease-out, visibility 0s linear 240ms;
@@ -96,20 +100,15 @@
        alone (2026-11-30), so the swap does not rest on it. */
     .face.b, .card.flipped .face.a { visibility: hidden; }
     .card.flipped .face.b { visibility: visible; }
-    .face.b { transform: rotateY(180deg); padding-bottom: 22px; }
+    .face.b { transform: rotateY(180deg); display: block; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .face.b::-webkit-scrollbar { display: none; }
     .card.held .face { box-shadow: 0 18px 50px #0005; }
-    .face.a .full, .face.a .more { display: none; }
-    .js .card .short { display: block; }
-    .js .card .shot {
-      display: block; flex: 1 1 0; min-height: 0; width: 112%; max-width: none; margin: 26px 0 0;
-      border-radius: 18px 0 0 0; object-fit: cover; object-position: left top; box-shadow: 0 10px 40px #0003;
-      pointer-events: none;
-    }
-    .face.b .name { font-size: 30px; line-height: 1; letter-spacing: -0.035em; margin: 4px 0 10px; }
+    .face.a .name { margin: 0; font-size: clamp(44px, 14vw, 64px); }
+    .face.b .name { font-size: 30px; line-height: 1; letter-spacing: -0.035em; margin: 0 0 10px; }
     .face.b .blurb { font-size: 17px; line-height: 1.35; max-width: none; }
-    .face.b .more { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
-    .face.b .still { flex: 1 1 0; min-height: 0; margin: 18px 0 0; object-fit: cover; object-position: left top; aspect-ratio: auto; box-shadow: 0 10px 40px #0003; pointer-events: none; }
-    .face.b .links { flex: none; margin: 18px 0 0; }
+    .face.b .links { margin: 16px 0 0; }
+    .face.b .photos { margin: 18px 0 0; }
+    .face.b .still { box-shadow: 0 6px 24px #0003; pointer-events: none; }
     .stamp {
       position: absolute; top: 26px; padding: 6px 14px; border-radius: 10px; border: 3px solid currentColor;
       font-size: 22px; font-weight: 800; letter-spacing: -0.02em; opacity: 0; pointer-events: none;
@@ -168,7 +167,7 @@
     /* Wide screens: the same deck, the size of a phone, in the middle of the page. */
     @media (min-width: 720px) {
       .js body { max-width: 440px; margin: 0 auto; height: min(100dvh, 900px); }
-      .face.a .name { font-size: 52px; }
+      .face.a .name { font-size: 60px; }
       body { max-width: 720px; margin: 0 auto; }
     }
   </style>
@@ -181,70 +180,40 @@
   </header>
   <main class="stage">
     <article class="card" id="judge" style="--band:#e9f5ee;--on:#111">
-      <small>01</small>
       <h2 class="name">judge</h2>
-      <p class="blurb short">Ask a real person.</p>
-      <p class="blurb full">Ask a real person. AI agents pay per question and get a named human&#x27;s rating, pick, ranking or feedback back as JSON.</p>
-      <img class="shot" src="../assets/judge/shot.jpg" width="1920" height="1080" alt="">
-      <div class="more">
-        <img class="still" src="../assets/judge/shot.jpg" width="1920" height="1080" alt="">
-        <p class="links"><a href="https://judge.byronxlg.com/" rel="noopener">Site</a></p>
-      </div>
+      <p class="blurb">Ask a real person. AI agents pay per question and get a named human&#x27;s rating, pick, ranking or feedback back as JSON.</p>
+      <p class="links"><a href="https://judge.byronxlg.com/" rel="noopener">Site</a></p>
+      <div class="photos"><img class="still" src="../assets/judge/shot.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/judge/shot-2.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/judge/shot-3.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
     </article>
     <article class="card" id="prompt-to-table" style="--band:#2020ff;--on:#fff">
-      <small>02</small>
       <h2 class="name">Prompt to Table</h2>
-      <p class="blurb short">A week of dinners planned with an AI agent.</p>
-      <p class="blurb full">A week of dinners planned with an AI agent. Every ingredient weighed, chopped to the recipe and delivered in Auckland. In preview.</p>
-      <img class="shot" src="../assets/prompt-to-table/shot.jpg" width="1920" height="1080" alt="">
-      <div class="more">
-        <img class="still" src="../assets/prompt-to-table/shot.jpg" width="1920" height="1080" alt="">
-        <p class="links"><a href="https://ptt-next.botsmith.dev/" rel="noopener">Site</a></p>
-      </div>
+      <p class="blurb">A week of dinners planned with an AI agent. Every ingredient weighed, chopped to the recipe and delivered in Auckland. In preview.</p>
+      <p class="links"><a href="https://ptt-next.botsmith.dev/" rel="noopener">Site</a></p>
+      <div class="photos"><img class="still" src="../assets/prompt-to-table/shot.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/prompt-to-table/shot-2.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/prompt-to-table/shot-3.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
     </article>
     <article class="card" id="x402-services" style="--band:#ffd84d;--on:#111">
-      <small>03</small>
       <h2 class="name">x402 data services</h2>
-      <p class="blurb short">Pay-per-call market data for AI agents.</p>
-      <p class="blurb full">Pay-per-call market data for AI agents. HTTP 402, USDC on Base, no accounts.</p>
-      <img class="shot" src="../assets/x402-services/brag.jpg" width="1920" height="1080" alt="">
-      <div class="more">
-        <img class="still" src="../assets/x402-services/brag.jpg" width="1920" height="1080" alt="">
-        <p class="links"><a href="https://x402.botsmith.dev/" rel="noopener">Site</a></p>
-      </div>
+      <p class="blurb">Pay-per-call market data for AI agents. HTTP 402, USDC on Base, no accounts.</p>
+      <p class="links"><a href="https://x402.botsmith.dev/" rel="noopener">Site</a></p>
+      <div class="photos"><img class="still" src="../assets/x402-services/shot.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/x402-services/shot-2.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/x402-services/shot-3.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
     </article>
     <article class="card" id="polymarket-tui" style="--band:#f3f3f3;--on:#111">
-      <small>04</small>
       <h2 class="name">polymarket-tui</h2>
-      <p class="blurb short">A fast, keyboard-driven terminal client for Polymarket.</p>
-      <p class="blurb full">A fast, keyboard-driven terminal client for Polymarket. Open source, on PyPI and Homebrew.</p>
-      <img class="shot" src="https://polymarket-tui.botsmith.dev/assets/brag.jpg" width="1920" height="1080" alt="">
-      <div class="more">
-        <img class="still" src="https://polymarket-tui.botsmith.dev/assets/brag.jpg" width="1920" height="1080" alt="">
-        <p class="links"><a href="https://polymarket-tui.botsmith.dev/" rel="noopener">Site</a><a href="https://github.com/byronxlg/polymarket-tui" rel="noopener">Repo</a></p>
-      </div>
+      <p class="blurb">A fast, keyboard-driven terminal client for Polymarket. Open source, on PyPI and Homebrew.</p>
+      <p class="links"><a href="https://polymarket-tui.botsmith.dev/" rel="noopener">Site</a><a href="https://github.com/byronxlg/polymarket-tui" rel="noopener">Repo</a></p>
+      <div class="photos"><img class="still" src="../assets/polymarket-tui/shot.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/polymarket-tui/shot-2.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/polymarket-tui/shot-3.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
     </article>
     <article class="card" id="semantic-similarity-app" style="--band:#e9f5ee;--on:#111">
-      <small>05</small>
       <h2 class="name">tryai</h2>
-      <p class="blurb short">Try AI models in the browser, free.</p>
-      <p class="blurb full">Try AI models in the browser, free. Give TypeSafe&#x27;s Jev decision model a go on a sponsored pool, or compare two texts by meaning.</p>
-      <img class="shot" src="../assets/semantic-similarity-app/brag.jpg" width="1920" height="1080" alt="">
-      <div class="more">
-        <img class="still" src="../assets/semantic-similarity-app/brag.jpg" width="1920" height="1080" alt="">
-        <p class="links"><a href="https://tryai.botsmith.dev/" rel="noopener">Site</a></p>
-      </div>
+      <p class="blurb">Try AI models in the browser, free. Give TypeSafe&#x27;s Jev decision model a go on a sponsored pool, or compare two texts by meaning.</p>
+      <p class="links"><a href="https://tryai.botsmith.dev/" rel="noopener">Site</a></p>
+      <div class="photos"><img class="still" src="../assets/semantic-similarity-app/shot.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/semantic-similarity-app/shot-2.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/semantic-similarity-app/shot-3.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
     </article>
     <article class="card" id="skillfold" style="--band:#2020ff;--on:#fff">
-      <small>06</small>
       <h2 class="name">skillfold</h2>
-      <p class="blurb short">A declarative skill manager for Claude Code and Codex.</p>
-      <p class="blurb full">A declarative skill manager for Claude Code and Codex. Open source, on npm.</p>
-      <img class="shot" src="https://skillfold.botsmith.dev/assets/brag.jpg" width="1920" height="1080" alt="">
-      <div class="more">
-        <img class="still" src="https://skillfold.botsmith.dev/assets/brag.jpg" width="1920" height="1080" alt="">
-        <p class="links"><a href="https://skillfold.botsmith.dev/" rel="noopener">Site</a><a href="https://github.com/byronxlg/skillfold" rel="noopener">Repo</a></p>
-      </div>
+      <p class="blurb">A declarative skill manager for Claude Code and Codex. Open source, on npm.</p>
+      <p class="links"><a href="https://skillfold.botsmith.dev/" rel="noopener">Site</a><a href="https://github.com/byronxlg/skillfold" rel="noopener">Repo</a></p>
+      <div class="photos"><img class="still" src="../assets/skillfold/shot.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/skillfold/shot-2.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/skillfold/shot-3.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
     </article>
     <section class="end" hidden>
       <h2></h2>
@@ -272,16 +241,15 @@
     var liked = [];   // per card: true liked, false passed, undefined not decided
     var HEART = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7 4.2 13a5 5 0 0 1 7-7.1l.8.8.8-.8a5 5 0 0 1 7 7.1z"/></svg>';
 
-    // Each band becomes a card with two faces: what `bin/fleet page` wrote is the front, and
-    // the back is made of the parts the front does not show (the whole blurb, picture, links).
+    // Each band becomes a card with two faces: the front is its title alone, and the back is
+    // everything `bin/fleet page` wrote (description, links, photos) under the title again.
     cards.forEach(function (c) {
       var turn = document.createElement("div"), a = document.createElement("div"), b = document.createElement("div");
       turn.className = "turn"; a.className = "face a"; b.className = "face b";
-      while (c.firstChild) a.appendChild(c.firstChild);
-      var name = document.createElement("div");
-      name.className = "name"; name.textContent = a.querySelector(".name").textContent;
-      b.appendChild(a.querySelector("small").cloneNode(true)); b.appendChild(name);
-      b.appendChild(a.querySelector(".full")); b.appendChild(a.querySelector(".more"));
+      while (c.firstChild) b.appendChild(c.firstChild);
+      var h = b.querySelector(".name"), name = document.createElement("div");
+      name.className = "name"; name.textContent = h.textContent;
+      b.insertBefore(name, h); a.appendChild(h);
       b.inert = true;
       turn.appendChild(a); turn.appendChild(b); c.appendChild(turn);
       c.insertAdjacentHTML("beforeend", '<b class="stamp l" aria-hidden="true">Pass</b><b class="stamp r" aria-hidden="true">Like</b>');
@@ -305,6 +273,7 @@
       if (now) c.classList.add("now");
       c.classList.toggle("flipped", on);
       c.querySelector(".face.a").inert = on; c.querySelector(".face.b").inert = !on;
+      if (!on) { var back = c.querySelector(".face.b"); setTimeout(function () { if (!c.classList.contains("flipped")) back.scrollTop = 0; }, now ? 0 : 260); }
       if (now) { c.offsetWidth; c.classList.remove("now"); }
     }
     function flip() {
@@ -325,8 +294,8 @@
           li.style.setProperty("--band", c.style.getPropertyValue("--band"));
           li.style.setProperty("--on", c.style.getPropertyValue("--on"));
           var d = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span"),
-              links = c.querySelector(".links").cloneNode(true), shot = c.querySelector(".shot");
-          b.textContent = name; s.textContent = c.querySelector(".short").textContent;
+              links = c.querySelector(".links").cloneNode(true), shot = c.querySelector(".still");
+          b.textContent = name; s.textContent = (c.querySelector(".blurb").textContent.match(/^.*?[.!?](?=\s|$)/) || [c.querySelector(".blurb").textContent])[0];
           d.appendChild(b); d.appendChild(s); d.appendChild(links); li.appendChild(d);
           if (shot) { var im = document.createElement("img"); im.src = shot.getAttribute("src"); im.alt = ""; li.appendChild(im); }
           yes.appendChild(li);
