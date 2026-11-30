@@ -92,8 +92,9 @@
 
     /* ---- the timeline: newest first, a dot and a year per stretch, a line between the dots in the
             stretch's own colour, drawn as the page is scrolled. The year he is in now is the large one. ---- */
-    .tl { position: relative; list-style: none; margin: 40px 0 0; padding: 0 0 0 38px; }
-    .era { --q: 1; position: relative; padding-bottom: 44px; }
+    .tl { position: relative; list-style: none; margin: 84px 0 0; padding: 0 0 0 38px; }
+    .era { --q: 1; position: relative; padding-bottom: 88px; }   /* room between the stretches (#19365213: "extend it a bit so it's not so dense") */
+    .gt, .vu { padding-bottom: 64px; }   /* a stretch of one line needs less after it */
     .era:last-child { padding-bottom: 0; }
     .era::before {   /* the dot, level with the year */
       content: ""; position: absolute; z-index: 1; left: -38px; top: 7px; width: 18px; height: 18px; border-radius: 50%;
@@ -108,7 +109,7 @@
     .sl .yr { line-height: 44px; }
     .sl .yr b { font-size: 52px; line-height: 44px; letter-spacing: -0.05em; vertical-align: -4px; }
     .sl::before { top: 13px; } .sl::after, .sl .ln { top: 22px; }
-    .job { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 10px 0 0; font-size: 15px; font-weight: 500; color: var(--soft); }
+    .job { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 12px 0 0; font-size: 15px; font-weight: 500; color: var(--soft); }
     h2.job { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
     .job .logo { display: block; width: auto; height: 22px; flex: none; }
     .kp .job .logo { height: 28px; }
@@ -117,11 +118,11 @@
     .vu .job { flex-direction: column; align-items: flex-start; }
     /* what he built there: no card, they go nowhere. A small dot each on the same line. */
     .did { list-style: none; margin: 4px 0 0; padding: 0; }
-    .did li { position: relative; margin-top: 14px; }
+    .did li { position: relative; margin-top: 28px; }
     .did li::before { content: ""; position: absolute; z-index: 2; left: -33px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 2px var(--c); }
     .did b { display: block; font-size: 17px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
     .did span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: var(--soft); }
-    .did .top { margin-top: 18px; }
+    .did .top { margin-top: 30px; }
     .did .top b { font-size: 32px; line-height: 1.05; letter-spacing: -0.035em; }   /* Agent evaluation, his best from work (D114): the page's focal point after his name */
     .did .top span { margin-top: 5px; font-size: 15px; }
     .did .top::before { top: 12px; background: var(--c); }
@@ -134,12 +135,12 @@
     .cert b { font-size: 19px; line-height: 1.08; overflow-wrap: break-word; letter-spacing: -0.02em; font-weight: 700; }
     .cert span span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.3; color: #4a4a4a; }
     @media (max-width: 359px) { .pair { grid-template-columns: 1fr; } }
-    .also { margin: 14px 0 0; font-size: 15px; }
+    .also { margin: 24px 0 0; font-size: 15px; }
     .also small { display: block; font-size: 13px; color: var(--soft); }
     .also b { font-weight: 600; }
 
     /* His own: Portfolio, with a hand of its projects' pictures (dealt by `bin/fleet page`); then judge, the last thing on the page. */
-    .grp { margin: 48px 2px 12px; font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--soft); }
+    .grp { margin: 76px 2px 12px; font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--soft); }
     .port { min-height: 156px; background: var(--sun); }
     .port b { font-size: 30px; letter-spacing: -0.03em; }
     .port small { color: #5b4a00; }
@@ -234,8 +235,9 @@
       tick = 0;
       var at = innerHeight * 0.9;
       // a jump past something (a flick, a restored scroll) never crosses it on screen: what is above the screen is shown
+      // (its top, not its bottom: a sliver left at the top edge crosses no threshold either)
       [].forEach.call(document.querySelectorAll(".rv:not(.in)"), function (el) {
-        if (el.getBoundingClientRect().bottom < 0) { el.classList.add("seen", "in"); io.unobserve(el); }
+        if (el.getBoundingClientRect().top < 0) { el.classList.add("seen", "in"); io.unobserve(el); }
       });
       eras.forEach(function (era) {
         var r = era.getBoundingClientRect(), q = Math.max(era.q || 0, Math.min(1, (at - r.top - 16) / r.height));   // drawn once, it stays drawn
