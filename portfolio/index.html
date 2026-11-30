@@ -4,26 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Portfolio - Byron Smith</title>
-  <meta name="description" content="Byron Smith's projects, one at a time, with a twenty-second video of each.">
+  <meta name="description" content="Byron Smith's projects, one at a time, with a screenshot of each.">
   <link rel="canonical" href="https://byronxlg.com/portfolio/">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Portfolio - Byron Smith">
-  <meta property="og:description" content="My projects, one at a time, with a twenty-second video of each.">
+  <meta property="og:description" content="My projects, one at a time, with a screenshot of each.">
   <meta property="og:url" content="https://byronxlg.com/portfolio/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1b22'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%237fd6b0'/%3E%3C/svg%3E">
-  <!-- The portfolio is a deck (Byron, #19365184, 2026-11-30: "make it like a swipe to see sort of
-       thing. Left is not interested like tinder. Right opens up the card."), in the look he
-       picked from mock-ups the same day (bot msg 2208, option 1 "Bands": no boxes, each project
-       a full band of colour, a huge name, its picture running off the edge), with the profile's
-       type (Inter) and white page.
-       One project fills the screen. Swipe left, the Skip button or the left arrow key: next
-       project. Swipe right, a tap, the Open button or the right arrow key: the project opens
-       (its video, what it is, Site and Repo). Closing it moves on to the next one; the round
-       button goes back one. After the last one the names are listed, so nothing skipped is lost.
-       Without script the page is the bands stacked, each with its video and links, which is
-       also what a crawler reads. `bin/fleet page` writes the cards; a project
-       opened here is /portfolio/#<name>, the address the GitHub profile links to. -->
+  <!-- The portfolio is a deck, worked like Tinder (Byron, #19365184: "make it like a swipe to
+       see sort of thing. Left is not interested like tinder."; #19365185: "Make the card not the
+       full screen"; #19365188: "lean into the tinder angle more. A tap opens a profile. A swipe
+       can't open another page. Only a click on a link"), in the look he picked from mock-ups
+       (bot msg 2208, "Bands": a band of colour, a huge name, its picture running off the edge).
+       One card at a time, smaller than the screen, the next one showing under it.
+       Left (swipe, the cross, left arrow): pass. Right (swipe, the heart, right arrow): like.
+       A tap (or up arrow): the profile opens (a screenshot, what it is, Site and Repo; no video,
+       #19365186), with the same cross and heart; Close goes back to the card undecided. The
+       round arrow takes the last one back. After the last card the liked ones are listed with
+       their links and the passed ones by name, so nothing is lost. Only a link leaves the page.
+       Without script the page is the bands stacked, each with its screenshot and links, which
+       is also what a crawler reads. `bin/fleet page` writes the cards; a profile opened here
+       is /portfolio/#<name>, the address the GitHub profile links to. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -51,7 +53,7 @@
     .card .blurb { margin: 0; font-size: 18px; line-height: 1.3; max-width: 30ch; }
     .card .short { display: none; }
     .card .shot { display: none; }
-    .card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 22px 0 0; border-radius: 14px; background: #0b1b22; }
+    .card .still { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 22px 0 0; border-radius: 14px; background: #0b1b22; }
     .links { display: flex; gap: 10px; margin: 18px 0 0; }
     .links a, .pill {
       display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px;
@@ -65,17 +67,19 @@
 
     /* ---- the deck ---- */
     .js body { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; overscroll-behavior: none; }
-    .js .stage { position: relative; flex: 1 1 0; min-height: 0; }
+    html.js { overflow: hidden; }
+    .js .stage { position: relative; flex: 1 1 0; min-height: 0; margin: 6px 22px 16px; }
     .js .card {
-      position: absolute; inset: 0; display: flex; flex-direction: column; padding: 30px 20px 0;
+      position: absolute; inset: 0; display: flex; flex-direction: column; padding: 26px 22px 0;
+      border-radius: 28px; box-shadow: 0 8px 28px #0003;
       touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
       transform-origin: 50% 100%; will-change: transform;
-      transition: border-radius 150ms ease-out, box-shadow 150ms ease-out;
+      transition: box-shadow 150ms ease-out;
     }
     .js .card[hidden] { display: none; }
     .js .card.front { z-index: 2; }
     .js .card.next { z-index: 1; }
-    .js .card.held { border-radius: 26px; box-shadow: 0 18px 50px #0004; cursor: grabbing; }
+    .js .card.held { box-shadow: 0 18px 50px #0005; cursor: grabbing; }
     .js .card .full, .js .card .more { display: none; }
     .js .card .short { display: block; }
     .js .card .shot {
@@ -93,33 +97,51 @@
 
     .js .bar { display: flex; align-items: center; gap: 12px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); }
     .js .bar[hidden], .js .end[hidden] { display: none; }
-    .bar .pill { flex: 1 1 0; min-height: 54px; font-size: 17px; }
-    .bar .undo { flex: 0 0 54px; width: 54px; height: 54px; padding: 0; border-radius: 50%; border: 2px solid #1112; background: transparent; cursor: pointer; display: grid; place-items: center; transition: scale 150ms ease-out, opacity 150ms ease-out; }
+    .js .bar { justify-content: center; gap: 18px; padding-top: 4px; }
+    .bar .act, #detail .act {
+      flex: 0 0 64px; width: 64px; height: 64px; padding: 0; border-radius: 50%; border: 2px solid var(--ink);
+      background: var(--page); color: var(--ink); cursor: pointer; display: grid; place-items: center;
+      transition: scale 150ms ease-out;
+    }
+    .bar .act:active, #detail .act:active { scale: 0.97; }
+    .bar .act.fill, #detail .act.fill { background: var(--ink); color: var(--page); }
+    .bar .undo { flex: 0 0 48px; width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 2px solid #1112; background: transparent; cursor: pointer; display: grid; place-items: center; transition: scale 150ms ease-out, opacity 150ms ease-out; }
     .bar .undo:active { scale: 0.97; }
     .bar .undo:disabled { opacity: 0.3; cursor: default; }
 
-    .js .end { display: flex; flex-direction: column; position: absolute; inset: 0; padding: 30px 20px; overflow-y: auto; }
-    .end h2 { margin: 0 0 22px; font-size: clamp(40px, 12.5vw, 56px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; }
-    .end ul { list-style: none; margin: 0 0 26px; padding: 0; border-top: 2px solid var(--ink); }
-    .end li button { display: flex; width: 100%; align-items: baseline; gap: 14px; padding: 16px 0; border: 0; border-bottom: 2px solid var(--ink); background: none; text-align: left; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; cursor: pointer; transition: scale 150ms ease-out; }
+    .js .end { display: flex; flex-direction: column; position: absolute; inset: 0; padding: 20px 0; overflow-y: auto; }
+    .end h2 { margin: 0 0 18px; font-size: clamp(40px, 12.5vw, 56px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; }
+    .end h3 { margin: 26px 0 8px; font-size: 13px; font-weight: 600; opacity: 0.6; }
+    .end ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+    .end ul:empty { display: none; }
+    .end li { display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--ink); }
+    .end li button { flex: 1 1 auto; min-width: 0; padding: 16px 0; border: 0; background: none; text-align: left; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; cursor: pointer; overflow-wrap: anywhere; transition: scale 150ms ease-out; transform-origin: left center; }
     .end li button:active { scale: 0.97; }
-    .end li small { font-size: 13px; font-weight: 600; opacity: 0.6; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    .end li a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; transition: scale 150ms ease-out; }
+    .end li a:first-of-type { background: var(--ink); color: var(--page); }
+    .end li a:active { scale: 0.97; }
+    .end .passed li button { font-size: 18px; padding: 12px 0; }
+    .end .pill { margin-top: 26px; }
     .end .pill { align-self: flex-start; }
 
     /* ---- an opened project ---- */
     .js #detail[open] {
       display: block; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0;
-      padding: 14px 20px calc(30px + env(safe-area-inset-bottom)); overflow-y: auto;
+      padding: 14px 20px calc(110px + env(safe-area-inset-bottom)); overflow-y: auto;
       background: var(--band); color: var(--on, var(--ink));
     }
     #detail::backdrop { background: var(--page); }
-    #detail .close { display: flex; margin: 0 0 26px auto; min-height: 44px; }
+    #detail .close { display: flex; margin: 0 0 14px auto; min-height: 44px; order: -2; }
     #detail small { display: block; font-size: 13px; font-weight: 600; opacity: 0.6; }
     #detail h2 { margin: 6px 0 12px; font-size: clamp(40px, 12.5vw, 56px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; overflow-wrap: anywhere; }
     #detail h2:focus { outline: none; }
     #detail p { margin: 0; font-size: 18px; line-height: 1.35; max-width: 34ch; }
-    #detail video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 24px 0 0; border-radius: 14px; background: #0b1b22; box-shadow: 0 10px 40px #0003; }
-    #detail .inner { max-width: 640px; margin: 0 auto; }
+    #detail .still { order: -1; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 0 0 24px; border-radius: 14px; background: #0b1b22; box-shadow: 0 10px 40px #0003; }
+    #detail .links { margin-top: 18px; }
+    #detail .inner { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; align-items: flex-start; }
+    #detail .slot, #detail .more { display: contents; }
+    #detail .acts { position: fixed; left: 0; right: 0; bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 30px; pointer-events: none; }
+    #detail .act { pointer-events: auto; box-shadow: 0 6px 24px #0004; border-color: var(--page); }
 
     @media (prefers-reduced-motion: no-preference) {
       .js #detail[open] { animation: enter 220ms ease-out; }
@@ -131,8 +153,6 @@
     /* Wide screens: the same deck, the size of a phone, in the middle of the page. */
     @media (min-width: 720px) {
       .js body { max-width: 440px; margin: 0 auto; height: min(100dvh, 900px); }
-      .js .stage { border-radius: 26px; overflow: hidden; }
-      .js .stage .card { border-radius: 26px; }
       .card .name, .end h2 { font-size: 52px; }
       #detail h2 { font-size: 64px; }
       body { max-width: 720px; margin: 0 auto; }
@@ -153,7 +173,7 @@
       <p class="blurb full">botsmith.dev, the studio site: every botsmith product, and how an agent connects to x402.</p>
       <img class="shot" src="https://botsmith.dev/assets/brag.jpg" width="1920" height="1080" alt="">
       <div class="more">
-        <video src="https://botsmith.dev/assets/brag.mp4" poster="https://botsmith.dev/assets/brag.jpg" width="1920" height="1080" muted loop playsinline controls preload="none"></video>
+        <img class="still" src="https://botsmith.dev/assets/brag.jpg" width="1920" height="1080" alt="">
         <p class="links"><a href="https://botsmith.dev/" rel="noopener">Site</a><a href="https://github.com/byronxlg/botsmith" rel="noopener">Repo</a></p>
       </div>
     </article>
@@ -164,7 +184,7 @@
       <p class="blurb full">A fast, keyboard-driven terminal client for Polymarket. Open source, on PyPI and Homebrew.</p>
       <img class="shot" src="https://polymarket-tui.botsmith.dev/assets/brag.jpg" width="1920" height="1080" alt="">
       <div class="more">
-        <video src="https://polymarket-tui.botsmith.dev/assets/brag.mp4" poster="https://polymarket-tui.botsmith.dev/assets/brag.jpg" width="1920" height="1080" muted loop playsinline controls preload="none"></video>
+        <img class="still" src="https://polymarket-tui.botsmith.dev/assets/brag.jpg" width="1920" height="1080" alt="">
         <p class="links"><a href="https://polymarket-tui.botsmith.dev/" rel="noopener">Site</a><a href="https://github.com/byronxlg/polymarket-tui" rel="noopener">Repo</a></p>
       </div>
     </article>
@@ -175,7 +195,7 @@
       <p class="blurb full">Try AI models in the browser, free. Give TypeSafe&#x27;s Jev decision model a go on a sponsored pool, or compare two texts by meaning.</p>
       <img class="shot" src="../assets/semantic-similarity-app/brag.jpg" width="1920" height="1080" alt="">
       <div class="more">
-        <video src="../assets/semantic-similarity-app/brag.mp4" poster="../assets/semantic-similarity-app/brag.jpg" width="1920" height="1080" muted loop playsinline controls preload="none"></video>
+        <img class="still" src="../assets/semantic-similarity-app/brag.jpg" width="1920" height="1080" alt="">
         <p class="links"><a href="https://tryai.botsmith.dev/" rel="noopener">Site</a></p>
       </div>
     </article>
@@ -186,20 +206,22 @@
       <p class="blurb full">A declarative skill manager for Claude Code and Codex. Open source, on npm.</p>
       <img class="shot" src="https://skillfold.botsmith.dev/assets/brag.jpg" width="1920" height="1080" alt="">
       <div class="more">
-        <video src="https://skillfold.botsmith.dev/assets/brag.mp4" poster="https://skillfold.botsmith.dev/assets/brag.jpg" width="1920" height="1080" muted loop playsinline controls preload="none"></video>
+        <img class="still" src="https://skillfold.botsmith.dev/assets/brag.jpg" width="1920" height="1080" alt="">
         <p class="links"><a href="https://skillfold.botsmith.dev/" rel="noopener">Site</a><a href="https://github.com/byronxlg/skillfold" rel="noopener">Repo</a></p>
       </div>
     </article>
     <section class="end" hidden>
-      <h2>Seen all 4</h2>
-      <ul></ul>
+      <h2></h2>
+      <ul class="liked"></ul>
+      <h3>Passed</h3>
+      <ul class="passed"></ul>
       <button class="pill fill" type="button" data-do="again">Start again</button>
     </section>
   </main>
   <nav class="bar" aria-label="Deck">
-    <button class="pill" type="button" data-do="skip">Skip</button>
+    <button class="act" type="button" data-do="pass" aria-label="Pass"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <button class="undo" type="button" data-do="back" aria-label="Previous" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-    <button class="pill fill" type="button" data-do="open">Open</button>
+    <button class="act fill" type="button" data-do="like" aria-label="Like"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7 4.2 13a5 5 0 0 1 7-7.1l.8.8.8-.8a5 5 0 0 1 7 7.1z"/></svg></button>
   </nav>
   <dialog id="detail" aria-labelledby="detail-name">
     <div class="inner">
@@ -208,6 +230,10 @@
       <h2 id="detail-name" tabindex="-1" autofocus></h2>
       <p></p>
       <div class="slot"></div>
+    </div>
+    <div class="acts">
+      <button class="act" type="button" data-do="pass" aria-label="Pass"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button class="act fill" type="button" data-do="like" aria-label="Like"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7 4.2 13a5 5 0 0 1 7-7.1l.8.8.8-.8a5 5 0 0 1 7 7.1z"/></svg></button>
     </div>
   </dialog>
   <script>
@@ -220,27 +246,42 @@
         back = document.querySelector("[data-do=back]"), detail = document.getElementById("detail"),
         slot = detail.querySelector(".slot");
     var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var idx = 0, busy = false, opened = -1, fromEnd = false, pushed = false;
+    var idx = 0, busy = false, opened = -1, fromEnd = false, pushed = false, after = null;
+    var liked = [];   // per card: true liked, false passed, undefined not decided
 
-    cards.forEach(function (c, i) {
-      c.insertAdjacentHTML("beforeend", '<b class="stamp l" aria-hidden="true">Skip</b><b class="stamp r" aria-hidden="true">Open</b>');
-      var li = document.createElement("li");
-      li.innerHTML = "<button type=button><small></small><span></span></button>";
-      li.querySelector("small").textContent = c.querySelector("small").textContent;
-      li.querySelector("span").textContent = c.querySelector(".name").textContent;
-      li.firstChild.addEventListener("click", function () { open(i, true); });
-      end.querySelector("ul").appendChild(li);
+    cards.forEach(function (c) {
+      c.insertAdjacentHTML("beforeend", '<b class="stamp l" aria-hidden="true">Pass</b><b class="stamp r" aria-hidden="true">Like</b>');
     });
 
     function place(c, x) {
       // The card turns about its foot as it moves, the stamps fade in with the distance, and
-      // the card underneath grows from 0.97 to full size as the top one leaves.
+      // the card underneath rises to full size as the top one leaves.
       var w = stage.clientWidth || 1, p = Math.min(1, Math.abs(x) / (w * 0.5));
       c.style.transform = x ? "translate3d(" + x + "px,0,0) rotate(" + (x / 22) + "deg)" : "";
       c.querySelector(".stamp.l").style.opacity = x < 0 ? Math.min(1, -x / 90) : 0;
       c.querySelector(".stamp.r").style.opacity = x > 0 ? Math.min(1, x / 90) : 0;
       var under = cards[idx + 1];
-      if (under && under !== c) under.style.transform = "scale(" + (0.97 + 0.03 * p) + ")";
+      if (under && under !== c) under.style.transform = rest(1 - p);
+    }
+    function rest(k) { return "translate3d(0," + (12 * k) + "px,0) scale(" + (1 - 0.06 * k) + ")"; }
+
+    // After the last card: the liked ones with their links, the passed ones by name.
+    function list() {
+      var yes = end.querySelector(".liked"), no = end.querySelector(".passed"), k = 0;
+      yes.textContent = no.textContent = "";
+      cards.forEach(function (c, i) {
+        var li = document.createElement("li"), b = document.createElement("button");
+        b.type = "button"; b.textContent = c.querySelector(".name").textContent;
+        b.addEventListener("click", function () { open(i, true); });
+        li.appendChild(b);
+        if (liked[i]) {
+          k += 1;
+          [].forEach.call(c.querySelectorAll(".links a"), function (a) { li.appendChild(a.cloneNode(true)); });
+        }
+        (liked[i] ? yes : no).appendChild(li);
+      });
+      end.querySelector("h2").textContent = "Liked " + k;
+      end.querySelector("h3").hidden = k === n;
     }
 
     function layout() {
@@ -250,10 +291,11 @@
         c.classList.toggle("next", i === idx + 1);
         c.classList.remove("held");
         c.inert = i !== idx;
-        c.style.transform = i === idx + 1 ? "scale(0.97)" : "";
+        c.style.transform = i === idx + 1 ? rest(1) : "";
         c.querySelector(".stamp.l").style.opacity = c.querySelector(".stamp.r").style.opacity = 0;
       });
       var done = idx >= n;
+      if (done) list();
       end.hidden = !done; bar.hidden = done;
       back.disabled = idx === 0;
       count.textContent = done ? "" : (idx + 1) + " of " + n;
@@ -271,13 +313,16 @@
       });
     }
 
-    function skip(from, v) {
+    // Pass (dir -1) or like (dir 1): the card leaves that way and the next one is on top.
+    function decide(dir, from, v) {
       if (busy || idx >= n) return;
       busy = true;
-      var c = cards[idx], w = stage.clientWidth;
+      var c = cards[idx], w = stage.clientWidth + 44;
       c.classList.add("held");
-      spring(from || 0, -w * 1.6, Math.min(v || 0, -900), function (x) { place(c, x); },
-             function () { idx += 1; busy = false; layout(); }, function (x) { return x < -w * 1.15; });
+      v = dir < 0 ? Math.min(v || 0, -900) : Math.max(v || 0, 900);
+      spring(from || 0, dir * w * 1.6, v, function (x) { place(c, x); },
+             function () { liked[idx] = dir > 0; idx += 1; busy = false; layout(); },
+             function (x) { return x * dir > w * 1.15; });
     }
 
     function settle(from, v) {
@@ -297,24 +342,27 @@
       slot.appendChild(c.querySelector(".more"));
       if (!detail.open) detail.showModal();
       detail.scrollTop = 0;
-      var v = slot.querySelector("video");
-      if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     }
 
-    function hide(stay) {
+    function hide() {
       if (opened < 0) return;
-      var c = cards[opened], more = slot.querySelector(".more"), v = slot.querySelector("video");
-      if (v) v.pause();
+      var c = cards[opened], more = slot.querySelector(".more"), what = after;
       if (more) c.appendChild(more);
       if (detail.open) detail.close();
-      // Closing moves on: the project has been seen. From the list at the end it goes back
-      // there, and a project landed on from a link stays on top of the deck.
-      idx = fromEnd ? n : stay ? opened : opened + 1;
-      opened = -1;
+      after = null;
+      if (fromEnd) {
+        // From the list at the end: the cross and the heart move it between the two lists.
+        if (what) liked[opened] = what > 0;
+        idx = n; opened = -1; layout();
+        return;
+      }
+      // Closed undecided, the card is back on top; the cross or the heart sends it on its way.
+      idx = opened; opened = -1; liked.length = idx;
       layout();
+      if (what) decide(what, 0, what * 1400);
     }
 
-    // An opened project has an address (/portfolio/#name), so the phone's back button closes it
+    // An opened profile has an address (/portfolio/#name), so the phone's back button closes it
     // and a link from elsewhere lands on it.
     function open(i, viaEnd) {
       if (busy || i < 0 || i >= n) return;
@@ -326,7 +374,7 @@
     function close() {
       if (pushed) { history.back(); return; }
       history.replaceState(null, "", location.pathname);
-      hide(true);
+      hide();
     }
     function sync() {
       var name = decodeURIComponent(location.hash.slice(1)), i = -1;
@@ -340,17 +388,18 @@
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-do]");
       if (!b) return;
-      var what = b.getAttribute("data-do");
-      if (what === "skip") skip(0, -1400);
-      else if (what === "open") open(idx);
+      var what = b.getAttribute("data-do"), dir = what === "pass" ? -1 : what === "like" ? 1 : 0;
+      if (dir && detail.open) { if (!after) { after = dir; close(); } }
+      else if (dir) decide(dir, 0, dir * 1400);
       else if (what === "close") close();
-      else if (what === "back" && !busy && idx > 0) { idx -= 1; layout(); }
-      else if (what === "again" && !busy) { idx = 0; layout(); }
+      else if (what === "back" && !busy && idx > 0) { idx -= 1; liked.length = idx; layout(); }
+      else if (what === "again" && !busy) { idx = 0; liked = []; layout(); }
     });
     addEventListener("keydown", function (e) {
       if (detail.open || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "ArrowLeft") { e.preventDefault(); skip(0, -1400); }
-      else if (e.key === "ArrowRight") { e.preventDefault(); open(idx); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); decide(-1, 0, -1400); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); decide(1, 0, 1400); }
+      else if (e.key === "ArrowUp" && idx < n) { e.preventDefault(); open(idx); }
     });
 
     // The drag. Horizontal intent takes the card; anything else is left to the browser.
@@ -376,15 +425,15 @@
       if (!drag || e.pointerId !== drag.id) return;
       var d = drag; drag = null;
       if (!d.on) {
-        if (!cancelled && Math.abs(e.clientX - d.x0) < 8 && Math.abs(e.clientY - d.y0) < 8) open(idx);   // a tap opens
+        if (!cancelled && Math.abs(e.clientX - d.x0) < 8 && Math.abs(e.clientY - d.y0) < 8) open(idx);   // a tap opens the profile
         return;
       }
       var a = d.pts[0], b = d.pts[d.pts.length - 1], dt = (b[0] - a[0]) / 1000;
       var v = dt > 0 ? (b[1] - a[1]) / dt : 0, w = stage.clientWidth;
       if (cancelled) { settle(d.x, 0); return; }
-      if (d.x < -w * 0.28 || (v < -500 && d.x < 0)) { skip(d.x, v); return; }
+      if (d.x < -w * 0.28 || (v < -500 && d.x < 0)) { decide(-1, d.x, v); return; }
+      if (d.x > w * 0.28 || (v > 500 && d.x > 0)) { decide(1, d.x, v); return; }
       settle(d.x, v);
-      if (d.x > w * 0.28 || (v > 500 && d.x > 0)) { busy = false; open(idx); }
     }
     stage.addEventListener("pointerup", function (e) { release(e, false); });
     stage.addEventListener("pointercancel", function (e) { release(e, true); });
