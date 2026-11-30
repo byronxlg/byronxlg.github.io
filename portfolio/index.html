@@ -26,9 +26,13 @@
        A tap (or up arrow) flips the card (Byron, #19365195: "tapping a card should flip it");
        no video (#19365186). A
        second tap turns it back; it can be passed or liked from either side. The round arrow
-       takes the last one back. After the last card the liked ones are listed as bands in their
-       own colours with their links, and the passed ones as chips with a heart that likes them
-       after all. Only a link leaves the page.
+       takes the last one back. After the last card the liked ones are Messages, the way
+       Tinder lists matches (Byron, #19365199): a row each, and a row opens a conversation in
+       which the project has said "Take a look" with its link. The replies are picked, not
+       typed: Show me a picture, Tell me about it, Show me the code; each is gone when it has
+       nothing more to give. The passed ones are chips with a heart that likes them after all.
+       A conversation is a step in the phone's history, so Back closes it. Only a link leaves
+       the page.
        Without script the page is the bands stacked, each with its screenshot and links, which
        is also what a crawler reads. `bin/fleet page` writes the cards; a flipped card is
        /portfolio/#<name>, the address the GitHub profile links to. -->
@@ -131,24 +135,58 @@
     .bar .undo:active { scale: 0.97; }
     .bar .undo:disabled { opacity: 0.3; cursor: default; }
 
-    /* ---- after the last card: the liked ones as bands, the passed ones as chips ---- */
-    .js .end { display: flex; flex-direction: column; position: absolute; inset: 0; padding: 8px 0 24px; overflow-y: auto; }
-    .end h2 { margin: 0 0 14px; font-size: 34px; line-height: 1; letter-spacing: -0.04em; font-weight: 800; }
+    /* ---- after the last card: Messages (the liked ones, a row each), and a conversation ---- */
+    .js .end { display: flex; flex-direction: column; position: absolute; inset: 0; }
+    .inbox { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 8px 0 24px; }
+    .inbox[hidden], .chat[hidden] { display: none; }
+    .end h2 { margin: 0 0 8px; font-size: 34px; line-height: 1; letter-spacing: -0.04em; font-weight: 800; }
     .end h2 span { opacity: 0.45; font-variant-numeric: tabular-nums; }
     .end h3 { margin: 26px 0 10px; font-size: 13px; font-weight: 600; opacity: 0.6; }
     .end ul { list-style: none; margin: 0; padding: 0; }
     .end ul:empty { display: none; }
-    .end .liked { display: grid; gap: 10px; }
-    .end .liked li {
-      position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 34%; gap: 14px; min-height: 148px;
-      padding: 18px 0 0 18px; border-radius: 22px; overflow: hidden; background: var(--band); color: var(--on, var(--ink));
+    .av {
+      flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--band); color: var(--on, var(--ink)); font-size: 24px; font-weight: 800;
     }
-    .end .liked div { padding-bottom: 18px; display: flex; flex-direction: column; align-items: flex-start; }
-    .end .liked b { display: block; font-size: 24px; line-height: 1; letter-spacing: -0.035em; font-weight: 800; overflow-wrap: anywhere; }
-    .end .liked span { display: block; margin: 8px 0 0; font-size: 14px; line-height: 1.3; opacity: 0.8; }
-    .end .liked img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: left top; border-radius: 12px 0 0 0; box-shadow: 0 6px 24px #0003; }
-    .end .liked .links { margin: auto 0 0; padding-top: 14px; gap: 8px; }
-    .end .liked .links a { min-height: 44px; padding: 0 18px; font-size: 15px; }
+    .row {
+      display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 10px 6px; border: 0;
+      border-radius: 18px; background: transparent; text-align: left; cursor: pointer;
+      transition: scale 150ms ease-out, background-color 150ms ease-out;
+    }
+    .row:active { scale: 0.97; background: #f1f1f1; }
+    .row .tx { flex: 1 1 0; min-width: 0; }
+    .row b { display: block; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    .row .last { display: block; margin-top: 2px; font-size: 15px; color: #565656; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row .dot { flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; background: #e5383b; visibility: hidden; }
+    .row.new .last { color: var(--ink); font-weight: 600; }
+    .row.new .dot { visibility: visible; }
+
+    .chat { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+    .who { display: flex; align-items: center; gap: 10px; padding: 0 0 10px; border-bottom: 1px solid #1111; }
+    .who .av { flex-basis: 40px; width: 40px; height: 40px; font-size: 17px; }
+    .who b { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    .backto {
+      flex: 0 0 44px; width: 44px; height: 44px; margin-left: -8px; padding: 0; border: 0; border-radius: 50%;
+      background: transparent; cursor: pointer; display: grid; place-items: center; transition: scale 150ms ease-out;
+    }
+    .backto:active { scale: 0.97; }
+    .thread { flex: 1 1 0; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 14px 0; display: flex; flex-direction: column; gap: 8px; }
+    .msg { max-width: 82%; padding: 10px 14px; border-radius: 20px; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+    .msg.them { align-self: flex-start; background: #f0f0f0; border-bottom-left-radius: 6px; transform-origin: 0 100%; }
+    .msg.me { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 6px; transform-origin: 100% 100%; }
+    .msg a { display: block; padding: 6px 0 2px; font-weight: 600; }
+    .msg.pic { width: 82%; padding: 4px; }
+    .msg.pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px 16px 16px 4px; background: #0b1b22; object-fit: cover; object-position: left top; }
+    .msg.wait { display: flex; gap: 5px; padding: 15px 16px; }
+    .msg.wait i { width: 7px; height: 7px; border-radius: 50%; background: #8a8a8a; }
+    .asks { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0 calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid #1111; }
+    .asks:empty { display: none; }
+    .ask {
+      min-height: 44px; padding: 0 16px; border-radius: 99px; border: 2px solid var(--ink); background: transparent;
+      font-size: 15px; font-weight: 600; cursor: pointer; transition: scale 150ms ease-out, opacity 150ms ease-out;
+    }
+    .ask:active { scale: 0.97; }
+    .ask:disabled { opacity: 0.35; cursor: default; }
     .end .passed { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 99px;
@@ -159,7 +197,10 @@
     .end .pill { margin-top: 28px; align-self: flex-start; }
 
     @media (prefers-reduced-motion: no-preference) {
-      .js .end:not([hidden]) { animation: enter 220ms ease-out; }
+      .js .end:not([hidden]), .chat:not([hidden]), .msg.in { animation: enter 220ms ease-out; }
+      .msg.wait i { animation: wait 900ms ease-in-out infinite; }
+      .msg.wait i:nth-child(2) { animation-delay: 150ms; } .msg.wait i:nth-child(3) { animation-delay: 300ms; }
+      @keyframes wait { 0%, 60%, 100% { opacity: 0.35; } 30% { opacity: 1; } }
       @keyframes enter { from { opacity: 0; scale: 0.97; } }
     }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -216,11 +257,21 @@
       <div class="photos"><img class="still" src="../assets/skillfold/shot.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/skillfold/shot-2.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="still" src="../assets/skillfold/shot-3.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
     </article>
     <section class="end" hidden>
-      <h2></h2>
-      <ul class="liked"></ul>
-      <h3>Passed</h3>
-      <ul class="passed"></ul>
-      <button class="pill fill" type="button" data-do="again">Start again</button>
+      <div class="inbox">
+        <h2></h2>
+        <ul class="liked"></ul>
+        <h3>Passed</h3>
+        <ul class="passed"></ul>
+        <button class="pill fill" type="button" data-do="again">Start again</button>
+      </div>
+      <div class="chat" hidden>
+        <header class="who">
+          <button class="backto" type="button" data-do="inbox" aria-label="Messages"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span class="av" aria-hidden="true"></span><b></b>
+        </header>
+        <ol class="thread" aria-live="polite"></ol>
+        <div class="asks"></div>
+      </div>
     </section>
   </main>
   <nav class="bar" aria-label="Deck">
@@ -282,8 +333,36 @@
       turn(c, on); address(on ? c : null);
     }
 
-    // After the last card: the liked ones as bands with their links, the passed ones as chips
-    // whose heart likes them after all.
+    // After the last card: Messages. A liked project is a row, and its conversation starts
+    // with what the project sent: "Take a look" and its link. The passed ones are chips whose
+    // heart likes them after all.
+    var inbox = end.querySelector(".inbox"), chat = end.querySelector(".chat"),
+        thread = chat.querySelector(".thread"), asks = chat.querySelector(".asks");
+    var talks = [], open = -1;   // per card: its conversation; and the one on screen
+    var ASKS = [["pic", "Show me a picture"], ["about", "Tell me about it"], ["code", "Show me the code"]];
+    function host(a) { return a.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""); }
+    function talk(i) {
+      if (talks[i]) return talks[i];
+      var c = cards[i], links = [].slice.call(c.querySelectorAll(".links a")), site = links[0], repo = null;
+      links.forEach(function (a) { if (a.textContent === "Repo") repo = a; });
+      if (site === repo && links.length > 1) site = links[1];
+      talks[i] = {
+        msgs: [{ text: "Take a look", href: site && site.href, label: site && host(site) }], fresh: true, busy: false, shown: 0,
+        pics: [].map.call(c.querySelectorAll(".still"), function (im) { return im.getAttribute("src"); }),
+        about: c.querySelector(".blurb").textContent, code: repo && repo !== site ? repo : null
+      };
+      return talks[i];
+    }
+    function left(t, what) { return what === "pic" ? t.pics.length : what === "about" ? !!t.about : !!t.code; }
+    function last(t) {
+      var m = t.msgs[t.msgs.length - 1];
+      return (m.me ? "You: " : "") + (m.pic ? "Photo" : m.text || m.label);
+    }
+    function avatar(el, c) {
+      el.style.setProperty("--band", c.style.getPropertyValue("--band"));
+      el.style.setProperty("--on", c.style.getPropertyValue("--on"));
+      el.textContent = c.querySelector(".name").textContent.trim().charAt(0).toUpperCase();
+    }
     function list() {
       var yes = end.querySelector(".liked"), no = end.querySelector(".passed"), k = 0;
       yes.textContent = no.textContent = "";
@@ -291,14 +370,15 @@
         var li = document.createElement("li"), name = c.querySelector(".name").textContent;
         if (liked[i]) {
           k += 1;
-          li.style.setProperty("--band", c.style.getPropertyValue("--band"));
-          li.style.setProperty("--on", c.style.getPropertyValue("--on"));
-          var d = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span"),
-              links = c.querySelector(".links").cloneNode(true), shot = c.querySelector(".still");
-          b.textContent = name; s.textContent = (c.querySelector(".blurb").textContent.match(/^.*?[.!?](?=\s|$)/) || [c.querySelector(".blurb").textContent])[0];
-          d.appendChild(b); d.appendChild(s); d.appendChild(links); li.appendChild(d);
-          if (shot) { var im = document.createElement("img"); im.src = shot.getAttribute("src"); im.alt = ""; li.appendChild(im); }
-          yes.appendChild(li);
+          var t = talk(i), row = document.createElement("button"), av = document.createElement("span"),
+              tx = document.createElement("span"), b = document.createElement("b"), s = document.createElement("span"),
+              dot = document.createElement("i");
+          row.type = "button"; row.className = "row" + (t.fresh ? " new" : ""); row.setAttribute("data-talk", i);
+          av.className = "av"; av.setAttribute("aria-hidden", "true"); avatar(av, c);
+          tx.className = "tx"; b.textContent = name; s.className = "last"; s.textContent = last(t); dot.className = "dot";
+          tx.appendChild(b); tx.appendChild(s); row.appendChild(av); row.appendChild(tx); row.appendChild(dot);
+          row.addEventListener("click", function () { history.pushState({ talk: i }, "", "#" + c.id); show(i); });
+          li.appendChild(row); yes.appendChild(li);
         } else {
           var chip = document.createElement("button");
           chip.type = "button"; chip.className = "chip"; chip.innerHTML = HEART;
@@ -308,9 +388,73 @@
           li.appendChild(chip); no.appendChild(li);
         }
       });
-      end.querySelector("h2").innerHTML = "Liked <span>" + k + "</span>";
+      end.querySelector("h2").innerHTML = "Messages <span>" + k + "</span>";
       end.querySelector("h3").hidden = k === n;
     }
+    function bubble(m, fresh) {
+      var li = document.createElement("li");
+      li.className = "msg " + (m.me ? "me" : "them") + (m.pic ? " pic" : "") + (fresh ? " in" : "");
+      if (m.pic) { var im = document.createElement("img"); im.src = m.pic; im.alt = "Screenshot"; li.appendChild(im); }
+      if (m.text) li.appendChild(document.createTextNode(m.text));
+      if (m.href) { var a = document.createElement("a"); a.href = m.href; a.rel = "noopener"; a.textContent = m.label; li.appendChild(a); }
+      return li;
+    }
+    // The conversation on screen, drawn from its state; `fresh` is how many of the newest
+    // messages arrive (the rest are simply there).
+    function draw(fresh) {
+      var t = talks[open];
+      thread.textContent = "";
+      t.msgs.forEach(function (m, k) { thread.appendChild(bubble(m, k >= t.msgs.length - (fresh || 0))); });
+      if (t.busy) { var w = document.createElement("li"); w.className = "msg them wait in"; w.setAttribute("aria-hidden", "true"); w.innerHTML = "<i></i><i></i><i></i>"; thread.appendChild(w); }
+      asks.textContent = "";
+      ASKS.forEach(function (a) {
+        if (!left(t, a[0])) return;
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "ask"; b.textContent = a[1]; b.disabled = t.busy;
+        b.addEventListener("click", function () { ask(open, a[0], a[1]); });
+        asks.appendChild(b);
+      });
+      thread.scrollTop = thread.scrollHeight;
+    }
+    // A picked reply goes out, the project is "typing" for a moment, and its answer arrives:
+    // the next photo, the description, or the repo. An answer that lands while the
+    // conversation is closed marks its row as new.
+    function ask(i, what, words) {
+      var t = talks[i];
+      if (!t || t.busy || !left(t, what)) return;
+      var reply = what === "pic" ? { pic: t.pics.shift() } : what === "about" ? { text: t.about } : { href: t.code.href, label: host(t.code) };
+      if (what === "about") t.about = ""; else if (what === "code") t.code = null;
+      t.msgs.push({ me: true, text: words }); t.busy = true;
+      if (open === i) draw(1);
+      setTimeout(function () {
+        if (talks[i] !== t) return;   // started again meanwhile
+        t.msgs.push(reply); t.busy = false;
+        if (open === i) draw(1); else { t.fresh = true; if (idx >= n) list(); }
+      }, reduce ? 250 : 800);
+    }
+    function show(i) {
+      var was = open;
+      open = i;
+      inbox.hidden = i >= 0; chat.hidden = i < 0;
+      if (i >= 0) {
+        talks[i].fresh = false;
+        avatar(chat.querySelector(".av"), cards[i]);
+        chat.querySelector(".who b").textContent = cards[i].querySelector(".name").textContent;
+        draw(0);
+        chat.querySelector(".backto").focus({ preventScroll: true });
+      } else {
+        list();
+        var row = was >= 0 && end.querySelector('[data-talk="' + was + '"]');
+        if (row) row.focus({ preventScroll: true });
+      }
+    }
+    // Back closes a conversation and Forward opens it again, as long as its project is liked.
+    addEventListener("popstate", function (e) {
+      var i = e.state && e.state.talk;
+      if (idx >= n && typeof i === "number" && liked[i]) show(i);
+      else if (open >= 0) show(-1);
+    });
+    function talking() { return idx >= n && history.state && typeof history.state.talk === "number" && liked[history.state.talk]; }
 
     function layout() {
       cards.forEach(function (c, i) {
@@ -324,6 +468,7 @@
         c.querySelector(".stamp.l").style.opacity = c.querySelector(".stamp.r").style.opacity = 0;
       });
       var done = idx >= n, top = cards[idx];
+      if (open >= 0) { open = -1; inbox.hidden = false; chat.hidden = true; }
       if (done) list();
       end.hidden = !done; bar.hidden = done;
       back.disabled = idx === 0;
@@ -371,6 +516,7 @@
       return true;
     }
     addEventListener("hashchange", function () {
+      if (talking() || open >= 0) return;   // the address of a conversation, handled by popstate
       if (location.hash.length > 1 && land()) return;
       var c = cards[idx];
       if (c && c.classList.contains("flipped") && !busy) turn(c, false);
@@ -383,10 +529,12 @@
       var what = b.getAttribute("data-do"), dir = what === "pass" ? -1 : what === "like" ? 1 : 0;
       if (dir) decide(dir, 0, dir * 1400);
       else if (what === "back" && !busy && idx > 0) { idx -= 1; liked.length = idx; layout(); }
-      else if (what === "again" && !busy) { idx = 0; liked = []; layout(); }
+      else if (what === "again" && !busy) { idx = 0; liked = []; talks = []; layout(); }
+      else if (what === "inbox") { if (history.state && typeof history.state.talk === "number") history.back(); else show(-1); }
     });
     addEventListener("keydown", function (e) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Escape" && open >= 0) { e.preventDefault(); document.querySelector("[data-do=inbox]").click(); return; }
       if (e.key === "ArrowLeft") { e.preventDefault(); decide(-1, 0, -1400); }
       else if (e.key === "ArrowRight") { e.preventDefault(); decide(1, 0, 1400); }
       else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && idx < n) { e.preventDefault(); flip(); }
