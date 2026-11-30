@@ -22,7 +22,7 @@
        after an independent review the same day): About first and dark, the one heavy tile at
        the top; GitHub and LinkedIn as one low row; Portfolio; five work tiles from his CV (clients unnamed
        as there), Slalom's in green and KPMG Lighthouse's in sand, the first one wide; his two
-       newest certificates, a tile each (#19365201, D109; SpaceXSI in for Databricks, #19365202, D110); Works with; judge last. A tile that goes somewhere carries an arrow or a button;
+       newest certificates, a tile each (#19365201, D109; SpaceXSI in for Databricks, #19365202, D110), each a link to its credential (#19365203, D111); Works with; judge last. A tile that goes somewhere carries an arrow or a button;
        the work tiles go nowhere and carry none. No picture tiles for single projects. Written phone first. Every tile that is a
        link has rest, hover, pressed and focus; nothing here loads, fails or is disabled.
        6 projects is the portfolio's own tally, filled in by `bin/fleet page`. -->
@@ -119,11 +119,11 @@
     .work.w span span { font-size: 15px; color: #cfe6da; }
 
     .cert { justify-content: flex-start; gap: 12px; background: var(--lilac); }
-    .cert svg { width: 18px; height: 18px; margin: -2px 5px 0 -2px; vertical-align: middle; fill: none; stroke: #4a3aa8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .cert small { display: block; color: #4a3f86; }   /* the seal sits in the label, left: the top right corner is for arrows */
+    .cert small { display: block; padding-right: 22px; color: #4a3f86; }   /* each opens its credential (#19365203, D111): the arrow has the corner, the seal is gone, the year is on the last line */
+    .cert .go-to { color: #4a3aa8; opacity: 0.85; }
     .cert b { font-size: 20px; line-height: 1.08; overflow-wrap: break-word; letter-spacing: -0.02em; font-weight: 700; }
     .cert span span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.3; color: #4a4a4a; }
-    @media (max-width: 359px) { .cert { padding: 14px; } .cert b { font-size: 17px; } .cert small { font-size: 12px; letter-spacing: -0.01em; } .cert svg { display: none; } }   /* no room for the seal beside the label */
+    @media (max-width: 359px) { .cert { padding: 14px; } .cert b { font-size: 17px; } .cert small { font-size: 12px; letter-spacing: -0.01em; } .cert .go-to { width: 13px; height: 13px; } }
 
     .stack { gap: 10px; background: var(--mint); }
     .stack h2 { margin: 0; font-size: 13px; font-weight: 400; color: #2c5a40; }
@@ -167,8 +167,8 @@
       <div class="t work"><small>KPMG Lighthouse</small><span><b>Retail GenAI tools</b><span>Product copy and chatbots</span></span></div>
       <div class="t work"><small>KPMG Lighthouse</small><span><b>Tax asset classifier</b><span>Search over government documents</span></span></div>
       <div class="t work"><small>KPMG Lighthouse</small><span><b>Forestry data warehouse</b><span>Snowflake and Azure Synapse</span></span></div>
-      <div class="t cert"><small><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9.5 9 1.8 1.8L14.6 7.4M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>Anthropic, 2026</small><span><b>Claude Certified Architect</b><span>Foundations</span></span></div>
-      <div class="t cert"><small><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9.5 9 1.8 1.8L14.6 7.4M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>SpaceXSI, 2026</small><span><b>Forward Deployed Engineer</b><span>Partner Network Accreditation</span></span></div>
+      <a class="t cert" href="https://verify.skilljar.com/c/fhmt3tveg28y" rel="noopener"><small>Anthropic</small><span><b>Claude Certified Architect</b><span>Foundations, 2026</span></span><svg class="go-to" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a class="t cert" href="https://www.credential.net/330794b6-3efd-4387-82d4-bc5a7e3e594e" rel="noopener"><small>SpaceXSI</small><span><b>Forward Deployed Engineer</b><span>Partner Network Accreditation, 2026</span></span><svg class="go-to" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       <div class="t w stack"><h2>Works with</h2><p>Python, LangGraph, MLflow, Azure, Snowflake, Databricks, React, FastAPI, Terraform</p></div>
       <a class="t w judge" href="https://judge.byronxlg.com/" rel="noopener"><span class="mark">judge<i>.</i></span><span class="go">Ask me</span><span><span class="big">Taste as<br>a service.</span><small>My feedback, for a small fee.</small></span></a>
     </main>
