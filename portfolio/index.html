@@ -26,10 +26,11 @@
        A tap (or up arrow) flips the card (Byron, #19365195: "tapping a card should flip it");
        no video (#19365186). A
        second tap turns it back; it can be passed or liked from either side. The round arrow
-       takes the last one back. After the last card the liked ones are matches, set out the
-       way Tinder sets them out (Byron, #19365199): New matches, a row of round photos, for the
-       ones not opened yet, and Messages, a list, for the ones that have been. Either opens a
-       conversation: "You matched with ...", and the project has said "Take a look" with its link. The replies are picked, not
+       takes the last one back. After the last card the liked ones are Matches, one list
+       (Byron, #19365199, then #19365223 "Matched should show as a list. And each one should say
+       some sort of greeting as the first message"): a row each, its round photo, its name and its
+       last message, marked new until it is opened. A row opens a
+       conversation: "You matched with ...", and the project has said hello, with its link. The replies are picked, not
        typed: Show me a picture, Tell me about it, Show me the code; each is gone when it has
        nothing more to give. The passed ones are chips with a heart that likes them after all.
        A conversation is a step in the phone's history, so Back closes it. Only a link leaves
@@ -138,7 +139,7 @@
     .bar .undo:active { scale: 0.97; }
     .bar .undo:disabled { opacity: 0.3; cursor: default; }
 
-    /* ---- after the last card: New matches and Messages, and a conversation ---- */
+    /* ---- after the last card: Matches, a list, and a conversation ---- */
     .js .end { display: flex; flex-direction: column; position: absolute; inset: 0; }
     .inbox { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 4px 0 24px; }
     .inbox > * { flex-shrink: 0; }   /* a scrolling row inside a column shrinks to nothing otherwise */
@@ -155,15 +156,6 @@
       background: var(--band) 6% 4% / 260% auto no-repeat; color: var(--on, var(--ink)); font-size: 24px; font-weight: 800;
       box-shadow: inset 0 0 0 1px #0000001a;
     }
-    .end .fresh { display: flex; gap: 14px; overflow-x: auto; padding: 8px 6px 6px; scrollbar-width: none; }
-    .end .fresh::-webkit-scrollbar { display: none; }
-    .match {
-      display: flex; flex-direction: column; align-items: center; align-self: flex-start; gap: 8px; width: 84px; padding: 4px 0; border: 0; border-radius: 16px;
-      background: transparent; cursor: pointer; transition: scale 150ms ease-out;
-    }
-    .match:active { scale: 0.97; }
-    .match .av { flex-basis: 76px; width: 76px; height: 76px; font-size: 30px; box-shadow: 0 0 0 3px var(--page), 0 0 0 5px var(--hot); }
-    .match b { max-width: 84px; font-size: 13px; line-height: 1.2; font-weight: 600; text-align: center; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .row {
       display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 10px 6px; border: 0;
       border-radius: 18px; background: transparent; text-align: left; cursor: pointer;
@@ -173,8 +165,9 @@
     .row .tx { flex: 1 1 0; min-width: 0; padding-bottom: 2px; }
     .row b { display: block; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
     .row .last { display: block; margin-top: 2px; font-size: 15px; color: #565656; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .row.new .last { color: var(--ink); font-weight: 600; }
-    .row.new .av::after { content: ""; position: absolute; right: -1px; top: -1px; width: 14px; height: 14px; border-radius: 50%; background: var(--hot); border: 3px solid var(--page); }
+    /* not opened yet, or an answer not read: the line in ink and a dot at the row's end, as an unread conversation is marked */
+    .row.new .last { color: var(--ink); font-weight: 500; }
+    .row.new::after { content: ""; flex: 0 0 10px; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--hot); }
 
     .chat { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
     .who { display: flex; align-items: center; gap: 10px; padding: 0 0 10px; border-bottom: 1px solid #1111; }
@@ -284,9 +277,7 @@
     </article>
     <section class="end" hidden>
       <div class="inbox">
-        <h3 class="lab-new">New matches</h3>
-        <ul class="fresh"></ul>
-        <h3 class="lab-msg">Messages</h3>
+        <h3 class="lab-msg">Matches</h3>
         <ul class="liked"></ul>
         <p class="none" hidden>No matches</p>
         <h3 class="lab-no quiet">Passed</h3>
@@ -295,7 +286,7 @@
       </div>
       <div class="chat" hidden>
         <header class="who">
-          <button class="backto" type="button" data-do="inbox" aria-label="Messages"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="backto" type="button" data-do="inbox" aria-label="Matches"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <span class="av" aria-hidden="true"></span><b></b>
         </header>
         <ol class="thread" aria-live="polite"></ol>
@@ -362,12 +353,15 @@
       turn(c, on); address(on ? c : null);
     }
 
-    // After the last card: Messages. A liked project is a row, and its conversation starts
-    // with what the project sent: "Take a look" and its link. The passed ones are chips whose
-    // heart likes them after all.
+    // After the last card: Matches, one list (Byron, #19365223: "Matched should show as a list.
+    // And each one should say some sort of greeting as the first message"). A liked project is
+    // a row, and its conversation starts with what the project sent: a greeting, with its link.
+    // A row not opened yet, or with an answer not read, is marked new. The passed ones are chips
+    // whose heart likes them after all.
     var inbox = end.querySelector(".inbox"), chat = end.querySelector(".chat"),
         thread = chat.querySelector(".thread"), asks = chat.querySelector(".asks");
     var talks = [], open = -1;   // per card: its conversation; and the one on screen
+    var HELLO = ["Hey, thanks for the like", "Hi, nice to meet you", "Hello there", "Hey, we matched", "Hi, glad you liked it", "Hello, good to see you"];
     var ASKS = [["pic", "Show me a picture", "Another picture"], ["about", "Tell me about it"], ["code", "Show me the code"]];
     var OUT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
     function host(a) { return a.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""); }
@@ -377,7 +371,7 @@
       links.forEach(function (a) { if (a.textContent === "Repo") repo = a; });
       if (site === repo && links.length > 1) site = links[1];
       talks[i] = {
-        msgs: [{ text: "Take a look", href: site && site.href, label: site && host(site) }], fresh: false, opened: false, busy: false, shown: 0,
+        msgs: [{ text: HELLO[i % HELLO.length], href: site && site.href, label: site && host(site) }], fresh: false, opened: false, busy: false, shown: 0,
         site: site, face: (c.querySelector(".still") || { getAttribute: function () { return ""; } }).getAttribute("src"),
         pics: [].map.call(c.querySelectorAll(".still"), function (im) { return im.getAttribute("src"); }),
         about: c.querySelector(".blurb").textContent, code: repo && repo !== site ? repo : null
@@ -402,21 +396,15 @@
       el.addEventListener("click", function () { history.pushState({ talk: i }, "", "#" + cards[i].id); show(i); });
     }
     function list() {
-      var fresh = end.querySelector(".fresh"), yes = end.querySelector(".liked"), no = end.querySelector(".passed"), k = 0, m = 0;
-      fresh.textContent = yes.textContent = no.textContent = "";
+      var yes = end.querySelector(".liked"), no = end.querySelector(".passed"), m = 0;
+      yes.textContent = no.textContent = "";
       cards.forEach(function (c, i) {
         var li = document.createElement("li"), name = c.querySelector(".name").textContent;
-        var av = document.createElement("span"), b = document.createElement("b");
-        av.className = "av"; av.setAttribute("aria-hidden", "true"); b.textContent = name;
-        if (liked[i] && !talk(i).opened) {
-          k += 1;
-          var one = document.createElement("button");
-          one.className = "match"; opener(one, i); avatar(av, i);
-          one.appendChild(av); one.appendChild(b); li.appendChild(one); fresh.appendChild(li);
-        } else if (liked[i]) {
+        if (liked[i]) {
           m += 1;
-          var t = talk(i), row = document.createElement("button"), tx = document.createElement("span"), s = document.createElement("span");
-          row.className = "row" + (t.fresh ? " new" : ""); opener(row, i); avatar(av, i);
+          var t = talk(i), row = document.createElement("button"), av = document.createElement("span"), b = document.createElement("b"), tx = document.createElement("span"), s = document.createElement("span");
+          av.className = "av"; av.setAttribute("aria-hidden", "true"); b.textContent = name;
+          row.className = "row" + (t.fresh || !t.opened ? " new" : ""); opener(row, i); avatar(av, i);
           tx.className = "tx"; s.className = "last"; s.textContent = last(t);
           tx.appendChild(b); tx.appendChild(s); row.appendChild(av); row.appendChild(tx);
           li.appendChild(row); yes.appendChild(li);
@@ -429,9 +417,9 @@
           li.appendChild(chip); no.appendChild(li);
         }
       });
-      end.querySelector(".lab-new").innerHTML = "New matches <span>" + k + "</span>";
-      end.querySelector(".lab-new").hidden = !k; end.querySelector(".lab-msg").hidden = !m;
-      end.querySelector(".none").hidden = k + m > 0; end.querySelector(".lab-no").hidden = k + m === n;
+      end.querySelector(".lab-msg").innerHTML = "Matches <span>" + m + "</span>";
+      end.querySelector(".lab-msg").hidden = !m;
+      end.querySelector(".none").hidden = m > 0; end.querySelector(".lab-no").hidden = m === n;
     }
     function bubble(m, fresh) {
       var li = document.createElement("li");
