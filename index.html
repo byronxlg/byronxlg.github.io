@@ -151,7 +151,7 @@
       position: sticky; z-index: 3; top: calc(var(--t0) + var(--a) + var(--k) * var(--step));
       display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; margin: 12px 0 0; padding: 0 18px calc(56px - var(--step));   /* centred in the strip it shows when piled */
       border-radius: 26px; background: var(--c); color: #fff; box-shadow: inset 0 1px 0 #ffffff24, 0 -6px 10px -4px #00000040;   /* a light top edge parts dark neighbours; the shadow falls only upward, onto the card behind; rounded below too, so a head whose card has gone under it ends as a card, not a square edge (#19365243, D135) */
-      margin-bottom: calc((6 - var(--k)) * var(--step) + var(--e));   /* the margin box keeps the pile whole as the timeline leaves: every head lets go at once */
+      margin-bottom: calc((5 - var(--k)) * var(--step) + var(--e));   /* the margin box keeps the pile whole as the timeline leaves: every head lets go at once */
     }
     .hd:first-child { margin-top: 0; box-shadow: inset 0 1px 0 #ffffff24; }   /* no shadow over the ground above the pile */
     /* piled (the script marks .on, and .front for the lowest): a head behind fills its corners in its own colour, so no square
@@ -165,7 +165,7 @@
     .me { display: none; }
     .js .me {
       position: sticky; z-index: 3; top: var(--t0); display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 18px 8px;
-      margin-bottom: calc(var(--a) + 6 * var(--step));   /* ends where the cards' heads' margin boxes do: the deck's box holds everything to the end card (#19365245) */
+      margin-bottom: calc(var(--a) + 5 * var(--step));   /* ends where the cards' heads' margin boxes do: the deck's box holds everything to the end card (#19365245) */
       font-size: 17px; font-weight: 700; letter-spacing: -0.02em; opacity: 0; visibility: hidden; pointer-events: none;
       transition: opacity 200ms ease-out, visibility 0s 200ms;
     }
@@ -173,20 +173,14 @@
     .js .me::before { content: ""; position: absolute; left: -20px; right: -20px; top: calc(-1 * var(--t0)); z-index: -1; height: calc(var(--t0) + 30px); background: var(--ground); }   /* the ground above it and in its corners */
     .js .me::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 26px; background: var(--grey); }   /* the bar itself, over that ground */
     .me img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; background: var(--track); }
-    .js .me + header { margin-top: calc(-56px - var(--a) - 6 * var(--step)); }
+    .js .me + header { margin-top: calc(-56px - var(--a) - 5 * var(--step)); }
     /* Portfolio and judge are cards in the deck too ("Make everything collapse"): each head is its name, and both halves are
        one link pressed as one (the head is the link a screen reader and the keyboard get) */
     a.hd, a.bd { text-decoration: none; transition: scale 150ms ease-out; -webkit-tap-highlight-color: transparent; }
-    main:has(.pt:active) .pt, main:has(.jg:active) .jg { scale: 0.97; }
+    main:has(.jg:active) .jg { scale: 0.97; }
     a.hd:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-    .hd.pt { color: var(--ink); }
-    .hd.pt b { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
-    .hd.pt .yr { display: flex; align-items: center; gap: 6px; font-weight: 500; color: #5b4a00; }
-    .hd.pt .go-to { position: static; width: 18px; height: 18px; opacity: 0.8; }
     /* judge sticks too since #19365245 ("add something at the bottom so that all cards can collapse"): the end card after it
        gives the room, so judge's card goes under the pile like the rest */
-    .bd.port { min-height: 140px; }
-    .bd.port .fan { right: 50%; bottom: 10px; translate: 50% 0; }   /* its pictures are the card now, centred (its name is the head) */
     .bd.judge { height: 168px; justify-content: flex-end; }
     /* nothing shows above the pile or in its corners: a ground-coloured strip that sticks under the heads and over the cards' bodies */
     .tl::before { content: ""; position: sticky; z-index: 2; top: 0; display: block; height: calc(var(--t0) + var(--a) + 30px); background: var(--ground);
@@ -196,7 +190,7 @@
     .hd .logo { display: block; width: auto; height: 22px; flex: none; filter: brightness(0) invert(1); }
     .sl .logo { height: 19px; } .kp .logo { height: 26px; } .gt .logo { height: 24px; } .vu .logo { height: 30px; } .ar .logo { height: 24px; }   /* one optical weight */
     .hd .yr { font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .bd { position: relative; z-index: 1; margin-top: calc((var(--k) - 6) * var(--step) - 26px - var(--e)); padding: 32px 18px 18px;   /* starts 26 px up, behind its head's round lower corners */
+    .bd { position: relative; z-index: 1; margin-top: calc((var(--k) - 5) * var(--step) - 26px - var(--e)); padding: 32px 18px 18px;   /* starts 26 px up, behind its head's round lower corners */
       border-radius: 0 0 26px 26px; background: var(--c); color: #fff; }
     .bd .role { margin: 0; color: #fff; font-size: 26px; line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
     .pane { margin-top: 16px; padding: 4px 16px 16px; border-radius: 16px; background: var(--ground); color: var(--ink); }
@@ -220,18 +214,8 @@
     a.cert b { text-wrap: balance; }   /* the arrow never sits alone on a line at 320 px */
     .cert .go-to { position: static; display: inline-block; width: 14px; height: 14px; margin-left: 6px; vertical-align: -1px; color: #4a3aa8; opacity: 1; }
 
-    /* His own: Portfolio, with a hand of its projects' pictures (dealt by `bin/fleet page`); then judge, the last thing on the page. */
+    /* His own: judge, the last card of the deck; then Portfolio, the card the page ends on (#19365255). */
     .grp { margin: 76px 2px 12px; font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--soft); }
-    .port { min-height: 156px; background: var(--sun); }
-    .port b { font-size: 30px; letter-spacing: -0.03em; }
-    .port small { color: #5b4a00; }
-    .port .go-to { width: 20px; height: 20px; right: 18px; top: 18px; opacity: 0.8; }
-    .port .fan { position: absolute; right: 12px; bottom: 16px; width: 180px; height: 96px; pointer-events: none; }
-    .port .fan img { position: absolute; bottom: 8px; width: 92px; height: 60px; object-fit: cover; object-position: top left; border-radius: 8px; box-shadow: 0 5px 14px #0000002e; }
-    .port .fan img:nth-child(1) { right: 80px; rotate: -8deg; }
-    .port .fan img:nth-child(2) { right: 40px; bottom: 18px; rotate: 2deg; }
-    .port .fan img:nth-child(3) { right: 0; rotate: 9deg; }
-    @media (max-width: 359px) { .port .fan img:nth-child(1) { display: none; } .port .fan img { width: 78px; height: 51px; } .port .fan img:nth-child(2) { right: 34px; } }
 
     .judge { background: var(--blue); color: #fff; }
     .jg .mark { font: 600 22px var(--judge); }
@@ -247,29 +231,42 @@
             role and the two marks, a pass pulled from the wallet. Its height fills the screen under the pile, so on any phone
             judge's card has gone under before the page ends. The script marks the page .done once the deck is all piled. ---- */
     .end {
-      position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px;
+      position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px;
       min-height: clamp(220px, calc(100svh - 360px), 400px); margin-top: 16px; padding: 18px 20px 20px; border-radius: 26px;
-      background: var(--ink); color: #fff;
+      background: var(--sun); color: var(--ink); text-decoration: none; touch-action: pan-y; -webkit-tap-highlight-color: transparent;
+      transition: scale 150ms ease-out;
     }
-    /* #19365248 ("Do your pick"; the pick: Now on top, one Email me button under it, a tap on the card deals again): laid out as a
-       pass's fields (Apple Wallet): the label and the time on the top line, the value large, the one action across the foot */
-    .end p { margin: 0; }
-    .end .ey { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.02em; color: #b5b5b5; }
-    .end .clock { font-variant-numeric: tabular-nums; }
-    .end .now { font-size: 30px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; text-wrap: pretty; }
-    .end .mail {
-      display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: auto; border-radius: 99px; background: #fff; color: var(--ink);
-      font-size: 17px; font-weight: 600; text-decoration: none; transition: scale 150ms ease-out; -webkit-tap-highlight-color: transparent;
-    }
-    .end .mail:active { scale: 0.97; }
-    .end .mail:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    /* #19365255 ("the final card should be my portfolio and swiping right opens the portfolio page"): the card the deck rolls up
+       to is Portfolio, its name and tally on top and its hand of pictures filling the rest, as the deck's Portfolio card was
+       (it left the deck: one card, not two). The whole card is the link; a swipe right carries it off the screen and opens
+       the page, as a card is swiped away (Apple HIG, gestures: swipe); short of that it springs back. The arrow points the
+       way it goes. */
+    .end:active { scale: 0.97; }
+    .end:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .end .ey { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .end b { font-size: 30px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; }
+    .end .go-to { position: static; width: 28px; height: 28px; opacity: 1; stroke-width: 2.2; }
+    .end .ct { font-size: 15px; line-height: 20px; font-weight: 500; color: #5b4a00; font-variant-numeric: tabular-nums; }
+    .end .fan { position: relative; flex: 1; min-height: 132px; margin-top: 12px; pointer-events: none; }
+    .end .fan img { position: absolute; left: 50%; top: 50%; width: 60%; max-width: 270px; height: auto; aspect-ratio: 92 / 60; object-fit: cover; object-position: top left; border-radius: 12px; box-shadow: 0 8px 22px #00000033; }
+    .end .fan img:nth-child(1) { translate: -84% -38%; rotate: -8deg; }
+    .end .fan img:nth-child(2) { translate: -50% -66%; rotate: 2deg; }
+    .end .fan img:nth-child(3) { translate: -16% -34%; rotate: 9deg; }
+    .end.drag { transition: none; }
+    .end.back { transition: translate 420ms cubic-bezier(0.34, 1.36, 0.64, 1), scale 150ms ease-out; }
+    .end.away { transition: translate 220ms ease-in; }
+    .page { overflow-x: clip; }   /* the card leaves by the screen's edge, not past it */
+    /* the first time it docks, the card leans right and springs back once, as a row hints at its swipe in iOS Mail: the
+       gesture shown, not written (the blind juror: at rest it reads as a card to tap only) */
+    @media (prefers-reduced-motion: no-preference) { .end.hint { animation: nudge 760ms cubic-bezier(0.34, 1.36, 0.64, 1) 200ms; } }
+    @keyframes nudge { 35% { translate: 22px 0; } }
     /* where the deck stays open (no script, reduced motion) the card is the last card of the wallet: the heads' margin boxes
        reach --e past it, so the whole pile lets go 16 px above its top and leaves with it, and the card is never under the pile
        (the first build had its top line under judge's head at the end of the page) */
     .page { --e: 0px; }
     html:not(.js) .page { --e: 300px; }
     html:not(.js) .end { min-height: calc(var(--e) - 16px); }
-    @media (max-height: 640px) { .end { min-height: 0; padding: 14px 16px 16px; gap: 8px; } .end .now { font-size: 22px; } .end .mail { min-height: 44px; margin-top: 4px; } }   /* short, so the shut deck never covers its top line */
+    @media (max-height: 640px) { .end { min-height: 0; padding: 14px 16px 16px; } .end b { font-size: 24px; } }   /* short, so the shut deck never covers its top line */
     /* Once all piled, the wallet shuts: the end card pushes the deck shut as it comes up (the script sets --p, 0 open to 1 shut,
        from where the card is), each strip closing to 10 px under the last, so the deck's foot always sits just above the card's
        top, both ways and at any speed: no gap opens under the deck, nothing waits on a timer. The first build shut it at once
@@ -291,22 +288,11 @@
          trailed the card a frame behind on an iPhone): the heads' margin boxes end --e past judge's head, the script sizing --e
          to the end card plus 16 px, so the pile lets go 16 px above the card and the two go up together under the bar */
       .hd { translate: 0 0; }
-      .js .done.deal .hd { translate: 0 var(--d, 0px); }   /* a tap deals the deck back down over the card, by as far as it has gone up */
       .hd::after { height: var(--step); }
       .hd:not(.front) > * { opacity: 1; }
       .js .end { z-index: 4; min-height: calc(100svh - var(--t0) - 64px - var(--below, 0px)); min-height: calc(100dvh - var(--t0) - 64px - var(--below, 0px)); }
-      .js .dealing .end { z-index: 2; }
-      .js .end { gap: 12px; padding: 18px 20px 20px; } .js .end .now { font-size: 30px; } .js .end .mail { min-height: 52px; margin-top: auto; }   /* it fills the screen on a short phone too: the full-size card, the button at its foot (the juror: a 320 card mostly empty, the button floating) */   /* a tap deals the deck out over the card, then back up under the bar */
+      .js .end { padding: 18px 20px 20px; } .js .end b { font-size: 30px; }   /* it fills the screen on a short phone too: the full-size card */
     }
-    /* a tap on the shut deck's card deals again (#19365248, the pick's C): the strips spring open over the card's top, then shut */
-    .done.deal .hd { translate: 0 0; }
-    .done.deal .hd::after { height: var(--step); }
-    .done.deal .hd > * { opacity: 1; }
-    .done.deal .hd.front { box-shadow: 0 10px 24px #00000059; }   /* the deck lies over the card, not cut into it */
-    .dealing .hd { transition: translate 520ms cubic-bezier(0.34, 1.36, 0.64, 1) calc((6 - var(--k)) * 28ms), box-shadow 200ms ease-out, scale 150ms ease-out; }
-    .dealing .hd > * { transition: opacity 120ms ease-out; }
-    .dealing.deal .hd > * { transition: opacity 160ms ease-out calc(140ms + (6 - var(--k)) * 28ms); }   /* on the way open, each strip's words wait until it has moved clear of the one under it */
-    .dealing .hd::after { transition: height 520ms cubic-bezier(0.34, 1.36, 0.64, 1) calc((6 - var(--k)) * 28ms); }
 
     /* ---- the foot (#19365216: "a real best practice footer look"): a band set apart from the page, full width at
             every size, holding what is looked for at the end (NN/g, Footers 101): the site's other places, the two
@@ -358,7 +344,7 @@
       .map .w { transition: opacity 300ms ease-out; } .map .own { transition-duration: 100ms; } .map .d { transition: opacity 350ms ease-out 120ms; }
       @keyframes ping { from { opacity: 0.4; transform: scale(1); } 70%, to { opacity: 0; transform: scale(3); } }
     }
-    @media (prefers-reduced-motion: reduce) { a.t, a.cert, .pill, .foot a { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { a.t, a.cert, .pill, .foot a, .end.back, .end.away { transition: none; } }
     @media print { .js .rv { opacity: 1; scale: 1; } }
   </style>
 </head>
@@ -382,31 +368,23 @@
       <h2 class="hd ar" style="--c:#6b7241;--k:4"><svg class="logo" viewBox="0 0 189.2 43.16" role="img" aria-label="NZ Army"><path d="m-36,762.73798l0.847,0l0,-4.854l-0.765,0l-4.202,3.739l0,-3.739l-0.846,0l0,4.854l0.729,0l4.237,-3.772l0,3.772z" fill="#231f20" transform="matrix(1 0 0 -1 82.4629 800.975)"/><path d="m-36,762.73798l2.108,0l0,-2.067c-0.772,-0.26 -1.538,-0.39 -2.298,-0.39c-1.038,0 -1.867,0.235 -2.488,0.706c-0.62,0.469 -0.931,1.05 -0.931,1.74c0,0.729 0.322,1.334 0.964,1.817c0.643,0.484 1.449,0.725 2.419,0.725c0.352,0 0.686,-0.029 1.004,-0.09c0.317,-0.061 0.718,-0.169 1.202,-0.329l0,-0.704c-0.748,0.337 -1.49,0.505 -2.226,0.505c-0.685,0 -1.262,-0.181 -1.732,-0.544c-0.47,-0.362 -0.705,-0.808 -0.705,-1.336c0,-0.555 0.235,-1.007 0.706,-1.358c0.471,-0.351 1.075,-0.527 1.815,-0.527c0.36,0 0.79,0.063 1.291,0.191l0.084,0.02l0,1.024l-1.213,0l0,0.617z" fill="#231f20" transform="matrix(1 0 0 -1 88.7213 803.433)"/><path d="m-36,762.73798l0.642,0l2.822,-4.877l-0.92,0l-0.837,1.431l-2.674,0l-0.779,-1.431l-0.921,0l2.667,4.877zm1.348,-2.827l-1.021,1.761l-0.941,-1.761l1.962,0z" fill="#231f20" transform="matrix(1 0 0 -1 94.8156 800.951)"/><path d="m-36,762.73798l5.253,0l0,-0.618l-2.187,0l0,-4.236l-0.91,0l0,4.236l-2.156,0l0,0.618z" fill="#231f20" transform="matrix(1 0 0 -1 98.2112 800.975)"/><path d="m68.999,803.65298l0.894,0l0,-4.854l-0.894,0l0,4.854z" fill="#231f20" transform="matrix(1 0 0 -1 0 841.89)"/><path d="m-36,762.73798l5.253,0l0,-0.618l-2.188,0l0,-4.236l-0.91,0l0,4.236l-2.155,0l0,0.618z" fill="#231f20" transform="matrix(1 0 0 -1 110.691 800.975)"/><path d="m-36,762.73798l0.91,0l0,-2.758c0,-0.374 -0.036,-0.656 -0.105,-0.846c-0.071,-0.19 -0.157,-0.348 -0.261,-0.475c-0.104,-0.127 -0.23,-0.24 -0.38,-0.339c-0.497,-0.332 -1.147,-0.497 -1.947,-0.497c-0.819,0 -1.474,0.165 -1.968,0.493c-0.15,0.102 -0.276,0.216 -0.379,0.343c-0.104,0.127 -0.189,0.281 -0.257,0.465c-0.067,0.183 -0.1,0.469 -0.1,0.862l0,2.752l0.91,0l0,-2.756c0,-0.457 0.067,-0.773 0.201,-0.952c0.134,-0.178 0.338,-0.321 0.612,-0.429c0.275,-0.108 0.598,-0.161 0.971,-0.161c0.53,0 0.962,0.107 1.297,0.323c0.175,0.116 0.302,0.253 0.38,0.41c0.077,0.156 0.116,0.427 0.116,0.809l0,2.756z" fill="#231f20" transform="matrix(1 0 0 -1 121.823 800.975)"/><path d="m-36,762.73798l0.851,0l0,-4.854l-0.91,0l0,3.778l-1.923,-1.876l-0.165,0l-1.952,1.876l0,-3.778l-0.894,0l0,4.854l0.859,0l2.071,-1.992l2.063,1.992z" fill="#231f20" transform="matrix(1 0 0 -1 129.658 800.975)"/><path d="m-36,762.73798l0.642,0l2.821,-4.877l-0.919,0l-0.838,1.431l-2.674,0l-0.778,-1.431l-0.923,0l2.669,4.877zm1.347,-2.827l-1.022,1.761l-0.939,-1.761l1.961,0z" fill="#231f20" transform="matrix(1 0 0 -1 134.518 800.951)"/><path d="m-36,762.73798l5.253,0l0,-0.618l-2.186,0l0,-4.236l-0.911,0l0,4.236l-2.156,0l0,0.618z" fill="#231f20" transform="matrix(1 0 0 -1 137.913 800.975)"/><path d="m-36,762.73798l0.643,0l2.822,-4.877l-0.92,0l-0.837,1.431l-2.674,0l-0.779,-1.431l-0.922,0l2.667,4.877zm1.348,-2.827l-1.021,1.761l-0.94,-1.761l1.961,0z" fill="#231f20" transform="matrix(1 0 0 -1 145.745 800.951)"/><path d="m-36,762.73798l0.909,0l0,-2.758c0,-0.374 -0.034,-0.656 -0.104,-0.846c-0.071,-0.19 -0.158,-0.348 -0.262,-0.475c-0.103,-0.127 -0.228,-0.24 -0.379,-0.339c-0.497,-0.332 -1.146,-0.497 -1.948,-0.497c-0.818,0 -1.473,0.165 -1.967,0.493c-0.15,0.102 -0.277,0.216 -0.38,0.343c-0.103,0.127 -0.188,0.281 -0.256,0.465c-0.067,0.183 -0.101,0.469 -0.101,0.862l0,2.752l0.91,0l0,-2.756c0,-0.457 0.068,-0.773 0.202,-0.952c0.134,-0.178 0.339,-0.321 0.612,-0.429c0.275,-0.108 0.598,-0.161 0.971,-0.161c0.53,0 0.963,0.107 1.297,0.323c0.175,0.116 0.302,0.253 0.379,0.41c0.077,0.156 0.117,0.427 0.117,0.809l0,2.756z" fill="#231f20" transform="matrix(1 0 0 -1 154.764 800.975)"/><path d="m-36,762.73798l3.561,0l0,-0.618l-2.666,0l0,-1.482l2.57,0l0,-0.618l-2.57,0l0,-1.519l2.746,0l0,-0.617l-3.641,0l0,4.854z" fill="#231f20" transform="matrix(1 0 0 -1 157.607 800.975)"/><path d="m-36,762.73798l0.847,0l0,-4.854l-0.765,0l-4.201,3.739l0,-3.739l-0.847,0l0,4.854l0.73,0l4.236,-3.772l0,3.772z" fill="#231f20" transform="matrix(1 0 0 -1 167.893 800.975)"/><path d="m-36,762.73798l2.107,0l0,-2.067c-0.772,-0.26 -1.538,-0.39 -2.298,-0.39c-1.038,0 -1.867,0.235 -2.488,0.706c-0.621,0.469 -0.93,1.05 -0.93,1.74c0,0.729 0.32,1.334 0.964,1.817c0.642,0.484 1.449,0.725 2.417,0.725c0.353,0 0.688,-0.029 1.004,-0.09c0.318,-0.061 0.719,-0.169 1.204,-0.329l0,-0.704c-0.749,0.337 -1.491,0.505 -2.227,0.505c-0.685,0 -1.263,-0.181 -1.732,-0.544c-0.469,-0.362 -0.704,-0.808 -0.704,-1.336c0,-0.555 0.235,-1.007 0.706,-1.358c0.47,-0.351 1.075,-0.527 1.815,-0.527c0.36,0 0.79,0.063 1.29,0.191l0.085,0.02l0,1.024l-1.213,0l0,0.617z" fill="#231f20" transform="matrix(1 0 0 -1 174.152 803.433)"/><path d="m-36,762.73798l0.642,0l2.821,-4.877l-0.919,0l-0.837,1.431l-2.675,0l-0.778,-1.431l-0.923,0l2.669,4.877zm1.347,-2.827l-1.021,1.761l-0.941,-1.761l1.962,0z" fill="#231f20" transform="matrix(1 0 0 -1 180.247 800.951)"/><path d="m-36,762.73798l7.938,0l13.425,-11.733l-0.506,11.733l9.417,0l0,-22.864l-7.937,0l-13.425,11.734l0.505,-11.734l-9.417,0l0,22.864z" fill="#d71246" transform="matrix(1 0 0 -1 36 771.545)"/><path d="m-36,762.73798l0.002,-7.074l13.425,0.002l-13.48,-10.411l-0.008,-5.319l26.571,-0.03l0,6.945l-11.131,0l11.131,9.672l0.032,6.246l-26.542,-0.031z" fill="#d71246" transform="matrix(1 0 0 -1 68.6582 771.581)"/><path d="m-36,762.73798l-9.3,0l0,22.864l8.327,0l7.938,-9.253l7.939,9.253l8.327,0l0,-22.864l-9.301,0l0.233,12.271l-0.077,0.066l-7.121,-8.381l-7.121,8.381l-0.077,-0.066l0.233,-12.271z" fill="#231f20" transform="matrix(1 0 0 -1 173.182 794.409)"/><path d="m-36,762.73798l-10.313,12.672l11.091,0l5.059,-7.576l4.942,7.576l9.105,0l-10.584,-12.974l0,-9.89l-9.3,0l0,10.192z" fill="#231f20" transform="matrix(1 0 0 -1 205.314 784.217)"/><path d="m-36,762.73798l12.23,22.676l11.67,0.026l1.885,-3.338l-1.223,-0.815l-2.446,3.515l-0.994,-0.533l1.911,-4.206l-1.121,-0.814l-2.599,4.025l-1.07,-0.535l2.064,-4.842l-1.147,-0.891l-3.108,4.281l-1.172,-0.764l2.548,-5.632l-1.376,-1.35l-3.312,5.147l-1.02,-0.637l2.344,-6.956l-4.738,-8.459l-9.326,0.102z" fill="#231f20" transform="matrix(1 0 0 -1 97.4514 794.357)"/><path d="m-36,762.73798l-2.408,-5.07l12.498,-0.013l1.669,-3.147l9.376,0l-7.389,13.963l-5.949,-5.733l-7.797,0z" fill="#231f20" transform="matrix(1 0 0 -1 112.242 786.178)"/><path d="m-36,762.73798l1.376,0.663l1.477,-3.057l-0.917,-0.51l-1.936,2.904z" fill="#231f20" transform="matrix(1 0 0 -1 122.344 771.248)"/><path d="m-36,762.73798l1.121,0.815l1.504,-2.598l-0.816,-0.638l-1.809,2.421z" fill="#231f20" transform="matrix(1 0 0 -1 124.535 769.999)"/><path d="m-36,762.73798l0.789,0.816l1.708,-1.886l-0.611,-0.764l-1.886,1.834z" fill="#231f20" transform="matrix(1 0 0 -1 126.396 768.649)"/><path d="m-36,762.73798l0.738,0.739l1.402,-1.401l-0.509,-0.663l-1.631,1.325z" fill="#231f20" transform="matrix(1 0 0 -1 127.797 767.324)"/><path d="m-36,762.73798l1.3,-0.917l-0.306,-0.765l-1.426,0.918l0.432,0.764z" fill="#231f20" transform="matrix(1 0 0 -1 129.35 765.234)"/><path d="m-36,762.73798l0.968,1.961l0.051,-2.343l-1.019,0.382z" fill="#231f20" transform="matrix(1 0 0 -1 129.81 764.699)"/><path d="m-36,762.73798c0,0 3.698,-0.649 5.504,-3.058c2.14,-2.853 1.834,-6.217 1.171,-8.306c-0.661,-2.089 -4.025,-4.332 -4.025,-4.332l7.44,-7.185l-10.243,0l-5.962,5.402l-7.236,0.102l-0.051,-5.504l-7.898,0.052l0,22.88l21.3,-0.051zm-13.3,-7.185l0,-3.211l9.122,0c0,0 1.479,0.15 1.528,1.479c0.051,1.375 -1.528,1.63 -1.528,1.63l-9.122,0.102z" fill="#231f20" transform="matrix(1 0 0 -1 154.601 771.528)"/></svg><span class="yr">2014 to 2019</span></h2>
       <div class="bd ar" style="--c:#6b7241;--k:4"><p class="role rv">Combat Engineer</p></div>
       <h2 class="grp rv">Side projects</h2>
-      <a class="hd pt" href="portfolio/" style="--c:var(--sun);--k:5" aria-labelledby="pt-n pt-c"><b id="pt-n">Portfolio</b><span class="yr" id="pt-c">6 projects<svg class="go-to" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
-      <a class="bd t w port pt" href="portfolio/" style="--c:var(--sun);--k:5" tabindex="-1" aria-hidden="true"><span class="fan" aria-hidden="true"><img src="assets/judge/shot.jpg" alt="" width="92" height="60"><img src="assets/prompt-to-table/shot.jpg" alt="" width="92" height="60"><img src="assets/x402-services/shot.jpg" alt="" width="92" height="60"></span></a>
-      <a class="hd jg" href="https://judge.byronxlg.com/" rel="noopener" style="--c:var(--blue);--k:6" aria-labelledby="jg-n jg-t"><span class="mark" id="jg-n">judge<i>.</i></span><span class="yr">Ask me<svg class="go-to" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
-      <a class="bd t w judge jg" href="https://judge.byronxlg.com/" rel="noopener" style="--c:var(--blue);--k:6" tabindex="-1" aria-hidden="true"><span id="jg-t"><span class="big">Taste as<br>a service.</span><small>My feedback, for a small fee.</small></span></a>
-      <section class="end" aria-labelledby="end-ey"><p class="ey"><span id="end-ey">Now</span><time class="clock" hidden></time></p><p class="now">Building judge, human judgment for AI agents.</p><a class="mail" href="mailto:hello@byronxlg.com">Email me</a></section>
+      <a class="hd jg" href="https://judge.byronxlg.com/" rel="noopener" style="--c:var(--blue);--k:5" aria-labelledby="jg-n jg-t"><span class="mark" id="jg-n">judge<i>.</i></span><span class="yr">Ask me<svg class="go-to" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+      <a class="bd t w judge jg" href="https://judge.byronxlg.com/" rel="noopener" style="--c:var(--blue);--k:5" tabindex="-1" aria-hidden="true"><span id="jg-t"><span class="big">Taste as<br>a service.</span><small>My feedback, for a small fee.</small></span></a>
+      <a class="end" href="portfolio/" draggable="false" aria-labelledby="end-n end-c"><span class="ey"><b id="end-n">Portfolio</b><svg class="go-to" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="ct" id="end-c">6 projects</span><span class="fan" aria-hidden="true"><img src="assets/judge/shot.jpg" alt="" width="92" height="60"><img src="assets/prompt-to-table/shot.jpg" alt="" width="92" height="60"><img src="assets/x402-services/shot.jpg" alt="" width="92" height="60"></span></a>
       </div>
     </main>
   </div>
   <footer>
     <div class="foot">
-      <nav aria-label="Links"><span><a href="portfolio/">Portfolio</a><a href="https://judge.byronxlg.com/" rel="noopener">judge</a></span><span><a href="https://github.com/byronxlg" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a><a href="https://www.linkedin.com/in/byron-lg-smith/" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></span></nav>
+      <nav aria-label="Links"><span><a href="portfolio/">Portfolio</a><a href="https://judge.byronxlg.com/" rel="noopener">judge</a><a href="mailto:hello@byronxlg.com">Email</a></span><span><a href="https://github.com/byronxlg" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a><a href="https://www.linkedin.com/in/byron-lg-smith/" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></span></nav>
       <small>&copy; 2026 Byron Smith</small>
     </div>
   </footer>
   <script>(function () {
   var root = document.documentElement;
-  // the time where he is, on the end card (#19365248); none without a script
-  try {
-    var clock = document.querySelector(".end .clock"), fmt = new Intl.DateTimeFormat("en-NZ", { timeZone: "Pacific/Auckland", hour: "numeric", minute: "2-digit" });
-    var tell = function () { var d = new Date(); clock.textContent = fmt.format(d).replace(/\s/g, " ") + " in Auckland"; clock.dateTime = d.toISOString(); clock.hidden = false; };
-    tell(); setInterval(tell, 15000);
-  } catch (e) {}
   if (root.className !== "js") return;
   try {
-    var tick = 0;
+    var tick = 0, hinted = false;
     var io = new IntersectionObserver(function (es) {
       var n = 0;
       es.forEach(function (e) {
@@ -428,7 +406,7 @@
     // and on a phone the pile lets go 16 px above it (--e, #19365254): the heads' margin boxes reach the timeline's end from there
     var fit = function () {
       page.style.setProperty("--below", roll() ? Math.max(0, document.documentElement.scrollHeight - end.getBoundingClientRect().bottom - scrollY) + "px" : "0px");
-      page.style.setProperty("--e", roll() ? (tl.getBoundingClientRect().bottom - parseFloat(getComputedStyle(tl).paddingBottom) - end.getBoundingClientRect().top + 16) + "px" : "");
+      page.style.setProperty("--e", roll() ? (tl.getBoundingClientRect().bottom - parseFloat(getComputedStyle(tl).paddingBottom) - end.getBoundingClientRect().top + 17) + "px" : "");
     };
     var draw = function () {
       tick = 0;
@@ -441,11 +419,12 @@
       var eTop = end.getBoundingClientRect().top, open = parseFloat(getComputedStyle(last).top) + last.offsetHeight;
       var step = parseFloat(getComputedStyle(page).getPropertyValue("--step")), start = open + 16;
       // on a phone (#19365253) shut is the end card docked 16 px under the bar's drawn foot; wide, 28 px under the shut strips
-      var dock = roll() ? parseFloat(getComputedStyle(me).top) + me.offsetHeight - 8 + 16 : open - 6 * (step - 10) + 28;
+      var dock = roll() ? parseFloat(getComputedStyle(me).top) + me.offsetHeight - 8 + 16 : open - 5 * (step - 10) + 28;
       var full = Math.max(dock, eTop - (document.documentElement.scrollHeight - innerHeight - scrollY));
       var p = full < start ? Math.min(1, Math.max(0, (start - eTop) / (start - full))) : 0;
       tl.style.setProperty("--p", p.toFixed(3));
       page.classList.toggle("shut", p > 0); page.classList.toggle("done", p > 0.999);
+      if (p > 0.999 && !hinted && roll()) { hinted = true; end.classList.add("hint"); }
       // which heads are piled: a head's card has slid under it; the lowest piled one is in front
       var front = -1;
       hds.forEach(function (h, i) {
@@ -460,15 +439,36 @@
       });
     };
     var ask = function () { if (!tick) tick = requestAnimationFrame(draw); };
-    // a tap on the end card, not its button, deals the shut deck again: open with a spring, then shut (#19365248)
-    var dealt = 0;
-    end.addEventListener("click", function (e) {
-      if (e.target.closest("a") || !page.classList.contains("done")) return;
-      // the move is timed only here: scrolling sets the deck directly
-      page.style.setProperty("--d", (parseFloat(getComputedStyle(last).top) - last.getBoundingClientRect().top) + "px");
-      page.classList.add("dealing", "deal"); clearTimeout(dealt);
-      dealt = setTimeout(function () { page.classList.remove("deal"); dealt = setTimeout(function () { page.classList.remove("dealing"); }, 700); }, 760);
+    // the end card is Portfolio (#19365255): a swipe right carries it off the screen and opens the page, a fling counts too;
+    // short of that it springs back. Up and down stays the page's scroll (touch-action: pan-y), and a swipe is never a tap.
+    var sw = null, swiped = false;
+    end.addEventListener("animationend", function () { end.classList.remove("hint"); });
+    var reset = function () { end.classList.remove("drag", "away"); end.style.translate = ""; };
+    end.addEventListener("pointerdown", function (e) { if (!e.button) sw = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: e.timeStamp, v: 0, dx: 0, on: false }; });
+    end.addEventListener("pointermove", function (e) {
+      if (!sw || e.pointerId !== sw.id) return;
+      var dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+      if (!sw.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; }
+        if (Math.abs(dx) < 10) return;
+        sw.on = true; end.classList.remove("back", "hint"); end.classList.add("drag"); try { end.setPointerCapture(e.pointerId); } catch (x) {}
+      }
+      if (e.timeStamp > sw.lt) { sw.v = (e.clientX - sw.lx) / (e.timeStamp - sw.lt); sw.lx = e.clientX; sw.lt = e.timeStamp; }
+      sw.dx = dx; end.style.translate = (dx > 0 ? dx : dx / 4) + "px 0";
     });
+    var let_go = function (e) {
+      if (!sw || e.pointerId !== sw.id) return;
+      var s = sw; sw = null; if (!s.on) return;
+      swiped = true; setTimeout(function () { swiped = false; }, 400);
+      end.classList.remove("drag");
+      if (e.type === "pointerup" && (s.dx > end.offsetWidth * 0.3 || (s.dx > 24 && s.v > 0.5))) {
+        end.classList.add("away"); end.style.translate = (innerWidth + 40) + "px 0";
+        setTimeout(function () { location.href = end.href; }, 200);
+      } else { end.classList.add("back"); end.style.translate = ""; }
+    };
+    end.addEventListener("pointerup", let_go); end.addEventListener("pointercancel", let_go);
+    end.addEventListener("click", function (e) { if (swiped) e.preventDefault(); });
+    addEventListener("pageshow", function (e) { if (e.persisted) reset(); });   // back from the portfolio: the card is in its place
     addEventListener("scroll", ask, { passive: true }); addEventListener("resize", function () { fit(); ask(); }); addEventListener("load", function () { fit(); ask(); }); fit(); draw();
   } catch (e) { root.className = ""; }
 })();</script>
