@@ -189,7 +189,10 @@
     .bd.port .fan { right: 50%; bottom: 10px; translate: 50% 0; }   /* its pictures are the card now, centred (its name is the head) */
     .bd.judge { height: 168px; justify-content: flex-end; }
     /* nothing shows above the pile or in its corners: a ground-coloured strip that sticks under the heads and over the cards' bodies */
-    .tl::before { content: ""; position: sticky; z-index: 2; top: 0; display: block; height: calc(var(--t0) + var(--a) + 30px); margin-top: calc(-1 * (var(--t0) + var(--a) + 30px)); background: var(--ground); }   /* sits above the first head, so it never covers a card at rest */
+    .tl::before { content: ""; position: sticky; z-index: 2; top: 0; display: block; height: calc(var(--t0) + var(--a) + 30px); background: var(--ground);
+      margin: calc(-1 * min(56px, var(--t0) + var(--a) + 30px)) 0 calc(min(56px, var(--t0) + var(--a) + 30px) - var(--t0) - var(--a) - 30px); }
+    /* at rest it fills only the 56 px gap above the first head and runs on under that head, never up over the About card's foot
+       (#19365251: taller than the gap since D136, it cut the card's last 30 px square) */
     .hd .logo { display: block; width: auto; height: 22px; flex: none; filter: brightness(0) invert(1); }
     .sl .logo { height: 19px; } .kp .logo { height: 26px; } .gt .logo { height: 24px; } .vu .logo { height: 30px; } .ar .logo { height: 24px; }   /* one optical weight */
     .hd .yr { font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -315,7 +318,7 @@
       .spec .loc + div { border-top: 0; }
       .spec .st { display: block; margin: 0; padding: 20px 0 0; }
       .loc dd { font-size: 16px; }
-      .page, .js .page { --t0: 72px; --a: 0px; } .tl { margin-top: 0; }
+      .page, .js .page { --t0: 72px; --a: 0px; } .tl { margin-top: 0; } .tl::before { margin: calc(-1 * (var(--t0) + var(--a) + 30px)) 0 0; }
       .js .me { display: none; } .js .me + header { margin-top: 0; }   /* the pile starts level with the About card */
       .foot { max-width: 1000px; display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; }
       .foot small { margin: 0; }
