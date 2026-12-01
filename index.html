@@ -279,6 +279,19 @@
     .hd::after { height: calc(var(--step) + (10px - var(--step)) * var(--p, 0)); }
     .hd:not(.front) > * { opacity: calc(1 - 4 * var(--p, 0)); }   /* gone in the first quarter of the close: no logos crossing; shut, the strips behind are colour only, as in a shut wallet */
     .shut .bd { opacity: 0; }   /* once it starts closing every card is under the pile: nothing of one shows past the deck */
+    /* #19365253 (B of bot msg 2355, "roll up"): on a phone the deck does not shut into strips, it rolls up under the bar with his
+       face and name and is gone, as a large title moves into the bar (Apple HIG); the end card follows it up and docks 16 px
+       under the bar, sized to fill the screen there (the script sets --below, what follows the card). --p as above: the deck's
+       foot stays on the card's top both ways. Wide keeps the strips: no bar there to roll under. */
+    @media (max-width: 959px) {
+      .js .me { z-index: 5; } .js .me::before { height: calc(var(--t0) + 56px); }   /* ground beside the bar to its foot: the heads' corners go under it too */
+      .hd { translate: 0 calc(-1 * (var(--a) + var(--k) * var(--step)) * var(--p, 0)); }
+      .hd::after { height: calc(var(--step) * (1 - var(--p, 0))); }
+      .hd:not(.front) > * { opacity: calc(1 - 8 * var(--p, 0)); }   /* gone before the heads close over each other: no smear of marks and years (the juror) */
+      .js .end { z-index: 4; min-height: calc(100svh - var(--t0) - 72px - var(--below, 0px)); min-height: calc(100dvh - var(--t0) - 72px - var(--below, 0px)); }
+      .js .dealing .end { z-index: 2; }
+      .js .end { gap: 12px; padding: 18px 20px 20px; } .js .end .now { font-size: 30px; } .js .end .mail { min-height: 52px; margin-top: auto; }   /* it fills the screen on a short phone too: the full-size card, the button at its foot (the juror: a 320 card mostly empty, the button floating) */   /* a tap deals the deck out over the card, then back up under the bar */
+    }
     /* a tap on the shut deck's card deals again (#19365248, the pick's C): the strips spring open over the card's top, then shut */
     .done.deal .hd { translate: 0 0; }
     .done.deal .hd::after { height: var(--step); }
@@ -404,6 +417,9 @@
     document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
     var hds = [].slice.call(document.querySelectorAll(".hd")), me = document.querySelector(".me"), name = document.querySelector("h1");
     var page = document.querySelector(".page"), tl = document.querySelector(".tl"), last = hds[hds.length - 1], end = document.querySelector(".end");
+    var roll = function () { return getComputedStyle(me).display !== "none"; };
+    // the end card fills the screen under the bar at the end of the page: it is told how much of the page follows it
+    var fit = function () { page.style.setProperty("--below", roll() ? Math.max(0, document.documentElement.scrollHeight - end.getBoundingClientRect().bottom - scrollY) + "px" : "0px"); };
     var draw = function () {
       tick = 0;
       // his name has gone off the top: the About head takes its place at the top of the pile (#19365244); not before, so the two
@@ -414,7 +430,9 @@
       // the deck's foot follows the card's top. Where judge's head sticks is read from its style, not from where it is drawn.
       var eTop = end.getBoundingClientRect().top, open = parseFloat(getComputedStyle(last).top) + last.offsetHeight;
       var step = parseFloat(getComputedStyle(page).getPropertyValue("--step")), start = open + 16;
-      var full = Math.max(open - 6 * (step - 10) + 28, eTop - (document.documentElement.scrollHeight - innerHeight - scrollY));
+      // on a phone (#19365253) shut is the end card docked 16 px under the bar; wide, 28 px under the shut strips
+      var dock = roll() ? parseFloat(getComputedStyle(me).top) + me.offsetHeight + 16 : open - 6 * (step - 10) + 28;
+      var full = Math.max(dock, eTop - (document.documentElement.scrollHeight - innerHeight - scrollY));
       var p = full < start ? Math.min(1, Math.max(0, (start - eTop) / (start - full))) : 0;
       tl.style.setProperty("--p", p.toFixed(3));
       page.classList.toggle("shut", p > 0); page.classList.toggle("done", p > 0.999);
@@ -440,7 +458,7 @@
       page.classList.add("dealing", "deal"); clearTimeout(dealt);
       dealt = setTimeout(function () { page.classList.remove("deal"); dealt = setTimeout(function () { page.classList.remove("dealing"); }, 700); }, 760);
     });
-    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); draw();
+    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", function () { fit(); ask(); }); addEventListener("load", function () { fit(); ask(); }); fit(); draw();
   } catch (e) { root.className = ""; }
 })();</script>
 </body>
