@@ -245,19 +245,26 @@
             role and the two marks, a pass pulled from the wallet. Its height fills the screen under the pile, so on any phone
             judge's card has gone under before the page ends. The script marks the page .done once the deck is all piled. ---- */
     .end {
-      position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      min-height: clamp(220px, calc(100svh - 360px), 400px); margin-top: 16px; padding: 24px 20px; border-radius: 26px;
-      background: var(--ink); color: #fff; text-align: center;
+      position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px;
+      min-height: clamp(220px, calc(100svh - 360px), 400px); margin-top: 16px; padding: 18px 20px 20px; border-radius: 26px;
+      background: var(--ink); color: #fff;
     }
-    .end .face { width: 72px; height: 72px; border-radius: 16px; margin-bottom: 10px; }
-    /* where the deck stays open (no script, reduced motion) or the screen is short, the card is name, role and marks, so it
-       still fits whole under the pile at the end of the page */
-    html:not(.js) .end { min-height: 140px; } html:not(.js) .end .face { display: none; }
-    @media (max-height: 640px) { .end { min-height: 140px; } .end .face { display: none; } }
+    /* #19365248 ("Do your pick"; the pick: Now on top, one Email me button under it, a tap on the card deals again): laid out as a
+       pass's fields (Apple Wallet): the label and the time on the top line, the value large, the one action across the foot */
     .end p { margin: 0; }
-    .end .nm { font-size: 24px; line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; }
-    .end .rl { font-size: 15px; color: #b5b5b5; }
-    .end .links { margin-top: 14px; gap: 12px; }
+    .end .ey { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.02em; color: #b5b5b5; }
+    .end .clock { font-variant-numeric: tabular-nums; }
+    .end .now { font-size: 30px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; text-wrap: pretty; }
+    .end .mail {
+      display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: auto; border-radius: 99px; background: #fff; color: var(--ink);
+      font-size: 17px; font-weight: 600; text-decoration: none; transition: scale 150ms ease-out; -webkit-tap-highlight-color: transparent;
+    }
+    .end .mail:active { scale: 0.97; }
+    .end .mail:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    /* where the deck stays open (no script, reduced motion) or the screen is short, the card takes only the room it needs, so it
+       still fits whole under the pile at the end of the page */
+    html:not(.js) .end { min-height: 0; }
+    @media (max-height: 640px) { .end { min-height: 0; padding: 14px 16px 16px; gap: 8px; } .end .now { font-size: 22px; } .end .mail { min-height: 44px; margin-top: 4px; } }   /* short, so the shut deck never covers its top line */
     /* Once all piled, the wallet shuts (of two tries, a blind juror's pick over an open deck with a wave): each strip moves up to 10 px under the last, bottom first, with a spring; what showed below the
        open deck is the end card, uncovered as the deck closes. Only translate moves. */
     .done .hd { translate: 0 calc(var(--k) * (10px - var(--step))); }
@@ -267,6 +274,12 @@
     .bd { transition: opacity 200ms ease-out; }
     .done .bd { opacity: 0; }   /* nothing of a card shows past the shut deck */
     .done .hd:not(.front) > * { opacity: 0; }   /* shut, the strips behind are colour only, as in a shut wallet */
+    /* a tap on the shut deck's card deals again (#19365248, the pick's C): the strips spring open over the card's top, then shut */
+    .done.deal .hd { translate: 0 0; }
+    .done.deal .hd.on:not(.front)::after { height: var(--step); }
+    .done.deal .hd > * { opacity: 1; }
+    .hd.front { transition: scale 150ms ease-out, translate 520ms cubic-bezier(0.34, 1.36, 0.64, 1) calc((6 - var(--k)) * 28ms), box-shadow 200ms ease-out; }
+    .done.deal .hd.front { box-shadow: 0 10px 24px #00000059; }   /* the deck lies over the card, not cut into it */
 
     /* ---- the foot (#19365216: "a real best practice footer look"): a band set apart from the page, full width at
             every size, holding what is looked for at the end (NN/g, Footers 101): the site's other places, the two
@@ -346,7 +359,7 @@
       <a class="bd t w port pt" href="portfolio/" style="--c:var(--sun);--k:5" tabindex="-1" aria-hidden="true"><span class="fan" aria-hidden="true"><img src="assets/judge/shot.jpg" alt="" width="92" height="60"><img src="assets/prompt-to-table/shot.jpg" alt="" width="92" height="60"><img src="assets/x402-services/shot.jpg" alt="" width="92" height="60"></span></a>
       <a class="hd jg" href="https://judge.byronxlg.com/" rel="noopener" style="--c:var(--blue);--k:6" aria-labelledby="jg-n jg-t"><span class="mark" id="jg-n">judge<i>.</i></span><span class="go">Ask me</span></a>
       <a class="bd t w judge jg" href="https://judge.byronxlg.com/" rel="noopener" style="--c:var(--blue);--k:6" tabindex="-1" aria-hidden="true"><span id="jg-t"><span class="big">Taste as<br>a service.</span><small>My feedback, for a small fee.</small></span></a>
-      <section class="end" aria-label="Byron Smith"><img class="face" src="avatar.jpg" width="72" height="72" alt=""><p class="nm">Byron Smith</p><p class="rl">AI engineer</p><p class="links"><a class="pill gh" href="https://github.com/byronxlg" rel="noopener me" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="pill li" href="https://www.linkedin.com/in/byron-lg-smith/" rel="noopener me" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></p></section>
+      <section class="end" aria-labelledby="end-ey"><p class="ey"><span id="end-ey">Now</span><time class="clock" hidden></time></p><p class="now">Building judge, human judgment for AI agents.</p><a class="mail" href="mailto:hello@byronxlg.com">Email me</a></section>
       </div>
     </main>
   </div>
@@ -358,6 +371,12 @@
   </footer>
   <script>(function () {
   var root = document.documentElement;
+  // the time where he is, on the end card (#19365248); none without a script
+  try {
+    var clock = document.querySelector(".end .clock"), fmt = new Intl.DateTimeFormat("en-NZ", { timeZone: "Pacific/Auckland", hour: "numeric", minute: "2-digit" });
+    var tell = function () { var d = new Date(); clock.textContent = fmt.format(d).replace(/\s/g, " ") + " in Auckland"; clock.dateTime = d.toISOString(); clock.hidden = false; };
+    tell(); setInterval(tell, 15000);
+  } catch (e) {}
   if (root.className !== "js") return;
   try {
     var tick = 0;
@@ -399,6 +418,12 @@
       });
     };
     var ask = function () { if (!tick) tick = requestAnimationFrame(draw); };
+    // a tap on the end card, not its button, deals the shut deck again: open with a spring, then shut (#19365248)
+    var dealt = 0;
+    end.addEventListener("click", function (e) {
+      if (e.target.closest("a") || !page.classList.contains("done")) return;
+      page.classList.add("deal"); clearTimeout(dealt); dealt = setTimeout(function () { page.classList.remove("deal"); }, 760);
+    });
     addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); draw();
   } catch (e) { root.className = ""; }
 })();</script>
