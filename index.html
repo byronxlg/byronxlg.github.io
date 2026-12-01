@@ -284,11 +284,17 @@
        under the bar, sized to fill the screen there (the script sets --below, what follows the card). --p as above: the deck's
        foot stays on the card's top both ways. Wide keeps the strips: no bar there to roll under. */
     @media (max-width: 959px) {
-      .js .me { z-index: 5; } .js .me::before { height: calc(var(--t0) + 56px); }   /* ground beside the bar to its foot: the heads' corners go under it too */
-      .hd { translate: 0 calc(-1 * (var(--a) + var(--k) * var(--step)) * var(--p, 0)); }
-      .hd::after { height: calc(var(--step) * (1 - var(--p, 0))); }
-      .hd:not(.front) > * { opacity: calc(1 - 8 * var(--p, 0)); }   /* gone before the heads close over each other: no smear of marks and years (the juror) */
-      .js .end { z-index: 4; min-height: calc(100svh - var(--t0) - 72px - var(--below, 0px)); min-height: calc(100dvh - var(--t0) - 72px - var(--below, 0px)); }
+      /* the bar is over the deck now, so it ends where Slalom's head starts (48 px drawn, the box's last 8 px bare): drawn to its
+         box's foot it sat over the head's top and cut the mark (#19365254) */
+      .js .me { z-index: 5; } .js .me::after { inset: 0 0 8px; } .js .me::before { height: calc(var(--t0) + 48px); }   /* ground beside the bar to its foot: the heads' corners go under it too */
+      /* the roll is the page's own scroll, not a script (#19365254 "it doesn't feel smooth": set from scroll events, the deck
+         trailed the card a frame behind on an iPhone): the heads' margin boxes end --e past judge's head, the script sizing --e
+         to the end card plus 16 px, so the pile lets go 16 px above the card and the two go up together under the bar */
+      .hd { translate: 0 0; }
+      .js .done.deal .hd { translate: 0 var(--d, 0px); }   /* a tap deals the deck back down over the card, by as far as it has gone up */
+      .hd::after { height: var(--step); }
+      .hd:not(.front) > * { opacity: 1; }
+      .js .end { z-index: 4; min-height: calc(100svh - var(--t0) - 64px - var(--below, 0px)); min-height: calc(100dvh - var(--t0) - 64px - var(--below, 0px)); }
       .js .dealing .end { z-index: 2; }
       .js .end { gap: 12px; padding: 18px 20px 20px; } .js .end .now { font-size: 30px; } .js .end .mail { min-height: 52px; margin-top: auto; }   /* it fills the screen on a short phone too: the full-size card, the button at its foot (the juror: a 320 card mostly empty, the button floating) */   /* a tap deals the deck out over the card, then back up under the bar */
     }
@@ -419,7 +425,11 @@
     var page = document.querySelector(".page"), tl = document.querySelector(".tl"), last = hds[hds.length - 1], end = document.querySelector(".end");
     var roll = function () { return getComputedStyle(me).display !== "none"; };
     // the end card fills the screen under the bar at the end of the page: it is told how much of the page follows it
-    var fit = function () { page.style.setProperty("--below", roll() ? Math.max(0, document.documentElement.scrollHeight - end.getBoundingClientRect().bottom - scrollY) + "px" : "0px"); };
+    // and on a phone the pile lets go 16 px above it (--e, #19365254): the heads' margin boxes reach the timeline's end from there
+    var fit = function () {
+      page.style.setProperty("--below", roll() ? Math.max(0, document.documentElement.scrollHeight - end.getBoundingClientRect().bottom - scrollY) + "px" : "0px");
+      page.style.setProperty("--e", roll() ? (tl.getBoundingClientRect().bottom - parseFloat(getComputedStyle(tl).paddingBottom) - end.getBoundingClientRect().top + 16) + "px" : "");
+    };
     var draw = function () {
       tick = 0;
       // his name has gone off the top: the About head takes its place at the top of the pile (#19365244); not before, so the two
@@ -430,8 +440,8 @@
       // the deck's foot follows the card's top. Where judge's head sticks is read from its style, not from where it is drawn.
       var eTop = end.getBoundingClientRect().top, open = parseFloat(getComputedStyle(last).top) + last.offsetHeight;
       var step = parseFloat(getComputedStyle(page).getPropertyValue("--step")), start = open + 16;
-      // on a phone (#19365253) shut is the end card docked 16 px under the bar; wide, 28 px under the shut strips
-      var dock = roll() ? parseFloat(getComputedStyle(me).top) + me.offsetHeight + 16 : open - 6 * (step - 10) + 28;
+      // on a phone (#19365253) shut is the end card docked 16 px under the bar's drawn foot; wide, 28 px under the shut strips
+      var dock = roll() ? parseFloat(getComputedStyle(me).top) + me.offsetHeight - 8 + 16 : open - 6 * (step - 10) + 28;
       var full = Math.max(dock, eTop - (document.documentElement.scrollHeight - innerHeight - scrollY));
       var p = full < start ? Math.min(1, Math.max(0, (start - eTop) / (start - full))) : 0;
       tl.style.setProperty("--p", p.toFixed(3));
@@ -455,6 +465,7 @@
     end.addEventListener("click", function (e) {
       if (e.target.closest("a") || !page.classList.contains("done")) return;
       // the move is timed only here: scrolling sets the deck directly
+      page.style.setProperty("--d", (parseFloat(getComputedStyle(last).top) - last.getBoundingClientRect().top) + "px");
       page.classList.add("dealing", "deal"); clearTimeout(dealt);
       dealt = setTimeout(function () { page.classList.remove("deal"); dealt = setTimeout(function () { page.classList.remove("dealing"); }, 700); }, 760);
     });
