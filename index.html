@@ -233,10 +233,10 @@
     .judge { background: var(--blue); color: #fff; }
     .jg .mark { font: 600 22px var(--judge); }
     .jg .mark i { font-style: normal; color: #9db0ff; }
-    .judge .go, .jg .go {
-      border-radius: 99px; padding: 7px 14px;
-      background: #fff; color: var(--ink); font-size: 13px; font-weight: 600;
-    }
+    /* its head ends like Portfolio's, words and the arrow in the head's own type, not a white pill: a pill read as a button
+       stuck on a pass, and Email me is the one button once the deck is shut (#19365250) */
+    .hd.jg .yr { display: flex; align-items: center; gap: 6px; color: #d6daff; }   /* secondary ink, as Portfolio's count: the mark leads */
+    .hd.jg .go-to { position: static; width: 18px; height: 18px; opacity: 1; }
     .judge .big { display: block; font: 500 34px/1.02 var(--judge); letter-spacing: -0.02em; }
     .judge small { display: block; margin-top: 6px; font-size: 14px; color: #d6daff; }
 
@@ -362,7 +362,7 @@
       <h2 class="grp rv">Side projects</h2>
       <a class="hd pt" href="portfolio/" style="--c:var(--sun);--k:5" aria-labelledby="pt-n pt-c"><b id="pt-n">Portfolio</b><span class="yr" id="pt-c">6 projects<svg class="go-to" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
       <a class="bd t w port pt" href="portfolio/" style="--c:var(--sun);--k:5" tabindex="-1" aria-hidden="true"><span class="fan" aria-hidden="true"><img src="assets/judge/shot.jpg" alt="" width="92" height="60"><img src="assets/prompt-to-table/shot.jpg" alt="" width="92" height="60"><img src="assets/x402-services/shot.jpg" alt="" width="92" height="60"></span></a>
-      <a class="hd jg" href="https://judge.byronxlg.com/" rel="noopener" style="--c:var(--blue);--k:6" aria-labelledby="jg-n jg-t"><span class="mark" id="jg-n">judge<i>.</i></span><span class="go">Ask me</span></a>
+      <a class="hd jg" href="https://judge.byronxlg.com/" rel="noopener" style="--c:var(--blue);--k:6" aria-labelledby="jg-n jg-t"><span class="mark" id="jg-n">judge<i>.</i></span><span class="yr">Ask me<svg class="go-to" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
       <a class="bd t w judge jg" href="https://judge.byronxlg.com/" rel="noopener" style="--c:var(--blue);--k:6" tabindex="-1" aria-hidden="true"><span id="jg-t"><span class="big">Taste as<br>a service.</span><small>My feedback, for a small fee.</small></span></a>
       <section class="end" aria-labelledby="end-ey"><p class="ey"><span id="end-ey">Now</span><time class="clock" hidden></time></p><p class="now">Building judge, human judgment for AI agents.</p><a class="mail" href="mailto:hello@byronxlg.com">Email me</a></section>
       </div>
