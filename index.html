@@ -151,7 +151,7 @@
       position: sticky; z-index: 3; top: calc(var(--t0) + var(--a) + var(--k) * var(--step));
       display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; margin: 12px 0 0; padding: 0 18px calc(56px - var(--step));   /* centred in the strip it shows when piled */
       border-radius: 26px; background: var(--c); color: #fff; box-shadow: inset 0 1px 0 #ffffff24, 0 -6px 10px -4px #00000040;   /* a light top edge parts dark neighbours; the shadow falls only upward, onto the card behind; rounded below too, so a head whose card has gone under it ends as a card, not a square edge (#19365243, D135) */
-      margin-bottom: calc((5 - var(--k)) * var(--step) + var(--e));   /* the margin box keeps the pile whole as the timeline leaves: every head lets go at once */
+      margin-bottom: calc((6 - var(--k)) * var(--step));   /* the margin box keeps the pile whole as the timeline leaves: every head lets go at once */
     }
     .hd:first-child { margin-top: 0; box-shadow: inset 0 1px 0 #ffffff24; }   /* no shadow over the ground above the pile */
     /* piled (the script marks .on, and .front for the lowest): a head behind fills its corners in its own colour, so no square
@@ -165,7 +165,7 @@
     .me { display: none; }
     .js .me {
       position: sticky; z-index: 3; top: var(--t0); display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 18px 8px;
-      margin-bottom: calc(var(--a) + 5 * var(--step));   /* ends where the cards' heads' margin boxes do: the deck's box holds everything to the end card (#19365245) */
+      margin-bottom: calc(var(--a) + 6 * var(--step) + 168px - 26px);   /* to the end of Portfolio's card, which is after the deck's box */
       font-size: 17px; font-weight: 700; letter-spacing: -0.02em; opacity: 0; visibility: hidden; pointer-events: none;
       transition: opacity 200ms ease-out, visibility 0s 200ms;
     }
@@ -173,14 +173,27 @@
     .js .me::before { content: ""; position: absolute; left: -20px; right: -20px; top: calc(-1 * var(--t0)); z-index: -1; height: calc(var(--t0) + 30px); background: var(--ground); }   /* the ground above it and in its corners */
     .js .me::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 26px; background: var(--grey); }   /* the bar itself, over that ground */
     .me img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; background: var(--track); }
-    .js .me + header { margin-top: calc(-56px - var(--a) - 5 * var(--step)); }
-    /* Portfolio and judge are cards in the deck too ("Make everything collapse"): each head is its name, and both halves are
+    .js .me + header { margin-top: calc(-56px - var(--a) - 6 * var(--step) - 168px + 26px); }
+    /* judge and Portfolio are cards in the deck too ("Make everything collapse"): each head is its name, and both halves are
        one link pressed as one (the head is the link a screen reader and the keyboard get) */
     a.hd, a.bd { text-decoration: none; transition: scale 150ms ease-out; -webkit-tap-highlight-color: transparent; }
-    main:has(.jg:active) .jg { scale: 0.97; }
+    main:has(.pt:active) .pt, main:has(.jg:active) .jg { scale: 0.97; }
     a.hd:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-    /* judge sticks too since #19365245 ("add something at the bottom so that all cards can collapse"): the end card after it
-       gives the room, so judge's card goes under the pile like the rest */
+    .hd.pt { color: var(--ink); }
+    .hd.pt b { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .hd.pt .yr { display: flex; align-items: center; gap: 6px; font-weight: 500; color: #5b4a00; }
+    .hd.pt .go-to { position: static; width: 18px; height: 18px; opacity: 0.8; }
+    /* the last card, Portfolio (#19365258: the page ends on his work, open and whole, not a special card): its head never sticks
+       and its card sits just after the deck's box, so the pile lets go as its head arrives under it and goes up with it, and
+       on a screen too short for the whole deck and Portfolio the deck goes up ahead of it instead of over it */
+    .hd.pt { position: relative; top: 0; }
+    .bd.port { height: 168px; }
+    /* its pictures are the card now, a hand of three filling it, centred (its name is the head) */
+    .bd.port .fan { inset: 30px 18px 24px; width: auto; height: auto; }
+    .bd.port .fan img, .bd.port .fan img:nth-child(1) { display: block; left: 50%; top: 50%; right: auto; bottom: auto; width: min(41%, 150px); height: auto; aspect-ratio: 92 / 60; }
+    .bd.port .fan img:nth-child(1) { translate: -88% -44%; }
+    .bd.port .fan img:nth-child(2) { translate: -50% -60%; }
+    .bd.port .fan img:nth-child(3) { translate: -12% -40%; }
     .bd.judge { height: 168px; justify-content: flex-end; }
     /* nothing shows above the pile or in its corners: a ground-coloured strip that sticks under the heads and over the cards' bodies */
     .tl::before { content: ""; position: sticky; z-index: 2; top: 0; display: block; height: calc(var(--t0) + var(--a) + 30px); background: var(--ground);
@@ -190,7 +203,7 @@
     .hd .logo { display: block; width: auto; height: 22px; flex: none; filter: brightness(0) invert(1); }
     .sl .logo { height: 19px; } .kp .logo { height: 26px; } .gt .logo { height: 24px; } .vu .logo { height: 30px; } .ar .logo { height: 24px; }   /* one optical weight */
     .hd .yr { font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .bd { position: relative; z-index: 1; margin-top: calc((var(--k) - 5) * var(--step) - 26px - var(--e)); padding: 32px 18px 18px;   /* starts 26 px up, behind its head's round lower corners */
+    .bd { position: relative; z-index: 1; margin-top: calc((var(--k) - 6) * var(--step) - 26px); padding: 32px 18px 18px;   /* starts 26 px up, behind its head's round lower corners */
       border-radius: 0 0 26px 26px; background: var(--c); color: #fff; }
     .bd .role { margin: 0; color: #fff; font-size: 26px; line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
     .pane { margin-top: 16px; padding: 4px 16px 16px; border-radius: 16px; background: var(--ground); color: var(--ink); }
@@ -214,85 +227,28 @@
     a.cert b { text-wrap: balance; }   /* the arrow never sits alone on a line at 320 px */
     .cert .go-to { position: static; display: inline-block; width: 14px; height: 14px; margin-left: 6px; vertical-align: -1px; color: #4a3aa8; opacity: 1; }
 
-    /* His own: judge, the last card of the deck; then Portfolio, the card the page ends on (#19365255). */
+    /* His own: judge; then Portfolio, with a hand of its projects' pictures (dealt by `bin/fleet page`), the last thing on the page. */
     .grp { margin: 76px 2px 12px; font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--soft); }
+    .port { min-height: 156px; background: var(--sun); }
+    .port b { font-size: 30px; letter-spacing: -0.03em; }
+    .port small { color: #5b4a00; }
+    .port .go-to { width: 20px; height: 20px; right: 18px; top: 18px; opacity: 0.8; }
+    .port .fan { position: absolute; right: 12px; bottom: 16px; width: 180px; height: 96px; pointer-events: none; }
+    .port .fan img { position: absolute; bottom: 8px; width: 92px; height: 60px; object-fit: cover; object-position: top left; border-radius: 8px; box-shadow: 0 5px 14px #0000002e; }
+    .port .fan img:nth-child(1) { right: 80px; rotate: -8deg; }
+    .port .fan img:nth-child(2) { right: 40px; bottom: 18px; rotate: 2deg; }
+    .port .fan img:nth-child(3) { right: 0; rotate: 9deg; }
+    @media (max-width: 359px) { .port .fan img:nth-child(1) { display: none; } .port .fan img { width: 78px; height: 51px; } .port .fan img:nth-child(2) { right: 34px; } }
 
     .judge { background: var(--blue); color: #fff; }
     .jg .mark { font: 600 22px var(--judge); }
     .jg .mark i { font-style: normal; color: #9db0ff; }
     /* its head ends like Portfolio's, words and the arrow in the head's own type, not a white pill: a pill read as a button
-       stuck on a pass, and Email me is the one button once the deck is shut (#19365250) */
+       stuck on a pass (#19365250) */
     .hd.jg .yr { display: flex; align-items: center; gap: 6px; color: #d6daff; }   /* secondary ink, as Portfolio's count: the mark leads */
     .hd.jg .go-to { position: static; width: 18px; height: 18px; opacity: 1; }
     .judge .big { display: block; font: 500 34px/1.02 var(--judge); letter-spacing: -0.02em; }
     .judge small { display: block; margin-top: 6px; font-size: 14px; color: #d6daff; }
-
-    /* ---- the end (#19365245 "then we show something cool when fully collapsed"): after judge, a dark card with his face, name,
-            role and the two marks, a pass pulled from the wallet. Its height fills the screen under the pile, so on any phone
-            judge's card has gone under before the page ends. The script marks the page .done once the deck is all piled. ---- */
-    .end {
-      position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px;
-      min-height: clamp(220px, calc(100svh - 360px), 400px); margin-top: 16px; padding: 18px 20px 20px; border-radius: 26px;
-      background: var(--sun); color: var(--ink); text-decoration: none; touch-action: pan-y; -webkit-tap-highlight-color: transparent;
-      transition: scale 150ms ease-out;
-    }
-    /* #19365255 ("the final card should be my portfolio and swiping right opens the portfolio page"): the card the deck rolls up
-       to is Portfolio, its name and tally on top and its hand of pictures filling the rest, as the deck's Portfolio card was
-       (it left the deck: one card, not two). The whole card is the link; a swipe right carries it off the screen and opens
-       the page, as a card is swiped away (Apple HIG, gestures: swipe); short of that it springs back. The arrow points the
-       way it goes. */
-    .end:active { scale: 0.97; }
-    .end:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-    .end .ey { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .end b { font-size: 30px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; }
-    .end .go-to { position: static; width: 28px; height: 28px; opacity: 1; stroke-width: 2.2; }
-    .end .ct { font-size: 15px; line-height: 20px; font-weight: 500; color: #5b4a00; font-variant-numeric: tabular-nums; }
-    .end .fan { position: relative; flex: 1; min-height: 132px; margin-top: 12px; pointer-events: none; }
-    .end .fan img { position: absolute; left: 50%; top: 50%; width: 60%; max-width: 270px; height: auto; aspect-ratio: 92 / 60; object-fit: cover; object-position: top left; border-radius: 12px; box-shadow: 0 8px 22px #00000033; }
-    .end .fan img:nth-child(1) { translate: -84% -38%; rotate: -8deg; }
-    .end .fan img:nth-child(2) { translate: -50% -66%; rotate: 2deg; }
-    .end .fan img:nth-child(3) { translate: -16% -34%; rotate: 9deg; }
-    .end.drag { transition: none; }
-    .end.back { transition: translate 420ms cubic-bezier(0.34, 1.36, 0.64, 1), scale 150ms ease-out; }
-    .end.away { transition: translate 220ms ease-in; }
-    .page { overflow-x: clip; }   /* the card leaves by the screen's edge, not past it */
-    /* the first time it docks, the card leans right and springs back once, as a row hints at its swipe in iOS Mail: the
-       gesture shown, not written (the blind juror: at rest it reads as a card to tap only) */
-    @media (prefers-reduced-motion: no-preference) { .end.hint { animation: nudge 760ms cubic-bezier(0.34, 1.36, 0.64, 1) 200ms; } }
-    @keyframes nudge { 35% { translate: 22px 0; } }
-    /* where the deck stays open (no script, reduced motion) the card is the last card of the wallet: the heads' margin boxes
-       reach --e past it, so the whole pile lets go 16 px above its top and leaves with it, and the card is never under the pile
-       (the first build had its top line under judge's head at the end of the page) */
-    .page { --e: 0px; }
-    html:not(.js) .page { --e: 300px; }
-    html:not(.js) .end { min-height: calc(var(--e) - 16px); }
-    @media (max-height: 640px) { .end { min-height: 0; padding: 14px 16px 16px; } .end b { font-size: 24px; } }   /* short, so the shut deck never covers its top line */
-    /* Once all piled, the wallet shuts: the end card pushes the deck shut as it comes up (the script sets --p, 0 open to 1 shut,
-       from where the card is), each strip closing to 10 px under the last, so the deck's foot always sits just above the card's
-       top, both ways and at any speed: no gap opens under the deck, nothing waits on a timer. The first build shut it at once
-       with a spring when judge's card had gone under, which left a hole the height of the move under the deck and showed
-       judge's card fading in it (#19365249). Only translate and opacity move. */
-    .hd { translate: 0 calc(var(--k) * (10px - var(--step)) * var(--p, 0)); }
-    .hd::after { height: calc(var(--step) + (10px - var(--step)) * var(--p, 0)); }
-    .hd:not(.front) > * { opacity: calc(1 - 4 * var(--p, 0)); }   /* gone in the first quarter of the close: no logos crossing; shut, the strips behind are colour only, as in a shut wallet */
-    .shut .bd { opacity: 0; }   /* once it starts closing every card is under the pile: nothing of one shows past the deck */
-    /* #19365253 (B of bot msg 2355, "roll up"): on a phone the deck does not shut into strips, it rolls up under the bar with his
-       face and name and is gone, as a large title moves into the bar (Apple HIG); the end card follows it up and docks 16 px
-       under the bar, sized to fill the screen there (the script sets --below, what follows the card). --p as above: the deck's
-       foot stays on the card's top both ways. Wide keeps the strips: no bar there to roll under. */
-    @media (max-width: 959px) {
-      /* the bar is over the deck now, so it ends where Slalom's head starts (48 px drawn, the box's last 8 px bare): drawn to its
-         box's foot it sat over the head's top and cut the mark (#19365254) */
-      .js .me { z-index: 5; } .js .me::after { inset: 0 0 8px; } .js .me::before { height: calc(var(--t0) + 48px); }   /* ground beside the bar to its foot: the heads' corners go under it too */
-      /* the roll is the page's own scroll, not a script (#19365254 "it doesn't feel smooth": set from scroll events, the deck
-         trailed the card a frame behind on an iPhone): the heads' margin boxes end --e past judge's head, the script sizing --e
-         to the end card plus 16 px, so the pile lets go 16 px above the card and the two go up together under the bar */
-      .hd { translate: 0 0; }
-      .hd::after { height: var(--step); }
-      .hd:not(.front) > * { opacity: 1; }
-      .js .end { z-index: 4; min-height: calc(100svh - var(--t0) - 64px - var(--below, 0px)); min-height: calc(100dvh - var(--t0) - 64px - var(--below, 0px)); }
-      .js .end { padding: 18px 20px 20px; } .js .end b { font-size: 30px; }   /* it fills the screen on a short phone too: the full-size card */
-    }
 
     /* ---- the foot (#19365216: "a real best practice footer look"): a band set apart from the page, full width at
             every size, holding what is looked for at the end (NN/g, Footers 101): the site's other places, the two
@@ -344,7 +300,7 @@
       .map .w { transition: opacity 300ms ease-out; } .map .own { transition-duration: 100ms; } .map .d { transition: opacity 350ms ease-out 120ms; }
       @keyframes ping { from { opacity: 0.4; transform: scale(1); } 70%, to { opacity: 0; transform: scale(3); } }
     }
-    @media (prefers-reduced-motion: reduce) { a.t, a.cert, .pill, .foot a, .end.back, .end.away { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { a.t, a.cert, .pill, .foot a { transition: none; } }
     @media print { .js .rv { opacity: 1; scale: 1; } }
   </style>
 </head>
@@ -370,8 +326,9 @@
       <h2 class="grp rv">Side projects</h2>
       <a class="hd jg" href="https://judge.byronxlg.com/" rel="noopener" style="--c:var(--blue);--k:5" aria-labelledby="jg-n jg-t"><span class="mark" id="jg-n">judge<i>.</i></span><span class="yr">Ask me<svg class="go-to" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
       <a class="bd t w judge jg" href="https://judge.byronxlg.com/" rel="noopener" style="--c:var(--blue);--k:5" tabindex="-1" aria-hidden="true"><span id="jg-t"><span class="big">Taste as<br>a service.</span><small>My feedback, for a small fee.</small></span></a>
-      <a class="end" href="portfolio/" draggable="false" aria-labelledby="end-n end-c"><span class="ey"><b id="end-n">Portfolio</b><svg class="go-to" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="ct" id="end-c">6 projects</span><span class="fan" aria-hidden="true"><img src="assets/judge/shot.jpg" alt="" width="92" height="60"><img src="assets/prompt-to-table/shot.jpg" alt="" width="92" height="60"><img src="assets/x402-services/shot.jpg" alt="" width="92" height="60"></span></a>
+      <a class="hd pt" href="portfolio/" style="--c:var(--sun);--k:6" aria-labelledby="pt-n pt-c"><b id="pt-n">Portfolio</b><span class="yr" id="pt-c">6 projects<svg class="go-to" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
       </div>
+      <a class="bd t w port pt" href="portfolio/" style="--c:var(--sun);--k:6" tabindex="-1" aria-hidden="true"><span class="fan" aria-hidden="true"><img src="assets/judge/shot.jpg" alt="" width="92" height="60"><img src="assets/prompt-to-table/shot.jpg" alt="" width="92" height="60"><img src="assets/x402-services/shot.jpg" alt="" width="92" height="60"></span></a>
     </main>
   </div>
   <footer>
@@ -384,7 +341,7 @@
   var root = document.documentElement;
   if (root.className !== "js") return;
   try {
-    var tick = 0, hinted = false;
+    var tick = 0;
     var io = new IntersectionObserver(function (es) {
       var n = 0;
       es.forEach(function (e) {
@@ -400,35 +357,15 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
     document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
     var hds = [].slice.call(document.querySelectorAll(".hd")), me = document.querySelector(".me"), name = document.querySelector("h1");
-    var page = document.querySelector(".page"), tl = document.querySelector(".tl"), last = hds[hds.length - 1], end = document.querySelector(".end");
-    var roll = function () { return getComputedStyle(me).display !== "none"; };
-    // the end card fills the screen under the bar at the end of the page: it is told how much of the page follows it
-    // and on a phone the pile lets go 16 px above it (--e, #19365254): the heads' margin boxes reach the timeline's end from there
-    var fit = function () {
-      page.style.setProperty("--below", roll() ? Math.max(0, document.documentElement.scrollHeight - end.getBoundingClientRect().bottom - scrollY) + "px" : "0px");
-      page.style.setProperty("--e", roll() ? (tl.getBoundingClientRect().bottom - parseFloat(getComputedStyle(tl).paddingBottom) - end.getBoundingClientRect().top + 17) + "px" : "");
-    };
     var draw = function () {
       tick = 0;
       // his name has gone off the top: the About head takes its place at the top of the pile (#19365244); not before, so the two
       // names never show at once while the head fades in (#19365249)
       me.classList.toggle("on", name.getBoundingClientRect().bottom < me.getBoundingClientRect().top);
-      // how shut the deck is (#19365249): open (0) while judge's card is still coming under its head, shut (1) once the end card
-      // is 28 px under where judge's head sits shut, or at the end of the page if the screen is too tall to get there; between,
-      // the deck's foot follows the card's top. Where judge's head sticks is read from its style, not from where it is drawn.
-      var eTop = end.getBoundingClientRect().top, open = parseFloat(getComputedStyle(last).top) + last.offsetHeight;
-      var step = parseFloat(getComputedStyle(page).getPropertyValue("--step")), start = open + 16;
-      // on a phone (#19365253) shut is the end card docked 16 px under the bar's drawn foot; wide, 28 px under the shut strips
-      var dock = roll() ? parseFloat(getComputedStyle(me).top) + me.offsetHeight - 8 + 16 : open - 5 * (step - 10) + 28;
-      var full = Math.max(dock, eTop - (document.documentElement.scrollHeight - innerHeight - scrollY));
-      var p = full < start ? Math.min(1, Math.max(0, (start - eTop) / (start - full))) : 0;
-      tl.style.setProperty("--p", p.toFixed(3));
-      page.classList.toggle("shut", p > 0); page.classList.toggle("done", p > 0.999);
-      if (p > 0.999 && !hinted && roll()) { hinted = true; end.classList.add("hint"); }
       // which heads are piled: a head's card has slid under it; the lowest piled one is in front
       var front = -1;
       hds.forEach(function (h, i) {
-        var b = h.nextElementSibling, on = p > 0 || (!!b && b.getBoundingClientRect().top + 26 < h.getBoundingClientRect().bottom - 1);
+        var b = h.nextElementSibling, on = !!b && b.getBoundingClientRect().top + 26 < h.getBoundingClientRect().bottom - 1;
         h.classList.toggle("on", on); if (on) front = i;
       });
       hds.forEach(function (h, i) { h.classList.toggle("front", i === front); });
@@ -439,37 +376,7 @@
       });
     };
     var ask = function () { if (!tick) tick = requestAnimationFrame(draw); };
-    // the end card is Portfolio (#19365255): a swipe right carries it off the screen and opens the page, a fling counts too;
-    // short of that it springs back. Up and down stays the page's scroll (touch-action: pan-y), and a swipe is never a tap.
-    var sw = null, swiped = false;
-    end.addEventListener("animationend", function () { end.classList.remove("hint"); });
-    var reset = function () { end.classList.remove("drag", "away"); end.style.translate = ""; };
-    end.addEventListener("pointerdown", function (e) { if (!e.button) sw = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: e.timeStamp, v: 0, dx: 0, on: false }; });
-    end.addEventListener("pointermove", function (e) {
-      if (!sw || e.pointerId !== sw.id) return;
-      var dx = e.clientX - sw.x, dy = e.clientY - sw.y;
-      if (!sw.on) {
-        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; }
-        if (Math.abs(dx) < 10) return;
-        sw.on = true; end.classList.remove("back", "hint"); end.classList.add("drag"); try { end.setPointerCapture(e.pointerId); } catch (x) {}
-      }
-      if (e.timeStamp > sw.lt) { sw.v = (e.clientX - sw.lx) / (e.timeStamp - sw.lt); sw.lx = e.clientX; sw.lt = e.timeStamp; }
-      sw.dx = dx; end.style.translate = (dx > 0 ? dx : dx / 4) + "px 0";
-    });
-    var let_go = function (e) {
-      if (!sw || e.pointerId !== sw.id) return;
-      var s = sw; sw = null; if (!s.on) return;
-      swiped = true; setTimeout(function () { swiped = false; }, 400);
-      end.classList.remove("drag");
-      if (e.type === "pointerup" && (s.dx > end.offsetWidth * 0.3 || (s.dx > 24 && s.v > 0.5))) {
-        end.classList.add("away"); end.style.translate = (innerWidth + 40) + "px 0";
-        setTimeout(function () { location.href = end.href; }, 200);
-      } else { end.classList.add("back"); end.style.translate = ""; }
-    };
-    end.addEventListener("pointerup", let_go); end.addEventListener("pointercancel", let_go);
-    end.addEventListener("click", function (e) { if (swiped) e.preventDefault(); });
-    addEventListener("pageshow", function (e) { if (e.persisted) reset(); });   // back from the portfolio: the card is in its place
-    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", function () { fit(); ask(); }); addEventListener("load", function () { fit(); ask(); }); fit(); draw();
+    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); draw();
   } catch (e) { root.className = ""; }
 })();</script>
 </body>
