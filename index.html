@@ -281,6 +281,12 @@
       .loc dd { font-size: 16px; }
       .page, .js .page { --t0: 72px; --a: 0px; } .tl { margin-top: 0; } .tl::before { margin: calc(-1 * (var(--t0) + var(--a) + 30px)) 0 0; }
       .js .me { display: none; } .js .me + header { margin-top: 0; }   /* the pile starts level with the About card */
+      /* the last card is as tall as the screen has room for under the whole pile (#19365280 "make portfolio bigger so it takes
+         up space causing the above to fully collapse", D149): the page ends with every head piled, judge's too, Portfolio's head
+         in the seventh place and its card down to the foot (48 px of ground, the foot's 76). Never under its phone height:
+         on a screen too short for that the deck goes up ahead of it, as before */
+      .bd.port { height: max(168px, calc(100vh - var(--t0) - 6 * var(--step) - 30px - 48px - 76px)); }
+      .bd.port .fan img, .bd.port .fan img:nth-child(1) { width: min(52%, max(150px, calc((100vh - var(--t0) - 6 * var(--step) - 154px) * 0.55))); }
       .foot { max-width: 1000px; display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; }
       .foot small { margin: 0; }
     }
