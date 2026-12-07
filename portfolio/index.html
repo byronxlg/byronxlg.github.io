@@ -19,9 +19,9 @@
        (bot msg 2208, "Bands": a band of colour, a huge name, its picture running off the edge).
        One card at a time, smaller than the screen, the next one showing under it.
        Left (swipe, the cross, left arrow): pass. Right (swipe, the heart, right arrow): like.
-       The front of a card is its first screenshot over its title (Byron, #19365271: "add a
-       screenshot of each project to the front of the card"; until then the title alone,
-       #19365196); the back has the description, the links and the photos, several of them, and
+       The front of a card is its first screenshot, whole, over its title (Byron, #19365271: "add a
+       screenshot of each project to the front of the card"; #19365272: "Images are too big";
+       until then the title alone, #19365196); the back has the description, the links and the photos, several of them, and
        scrolls (#19365196: "The back has the description and links and a photo"; #19365197:
        "Multiple photos").
        A tap (or up arrow) flips the card (Byron, #19365195: "tapping a card should flip it");
@@ -113,10 +113,11 @@
     .face.b::-webkit-scrollbar { display: none; }
     .card.held .face { box-shadow: 0 18px 50px #0005; }
     .face.a .name { margin: 0; font-size: clamp(44px, 14vw, 64px); }
-    /* The front's picture (Byron, #19365271): the project's first screenshot, in the room above
-       the title, as tall as that room and running off the card's right edge (the Bands look). */
-    .face.a .shot { flex: 1 1 0; min-height: 0; margin: 0 0 20px; pointer-events: none; }
-    .face.a .shot img { display: block; height: 100%; width: auto; max-width: none; aspect-ratio: 16 / 9; border-radius: 14px; background: #0b1b22; object-fit: cover; object-position: left top; box-shadow: 0 6px 24px #0003; }
+    /* The front's picture (Byron, #19365271): the project's first screenshot, whole, as wide as
+       the card's text and resting on the title (#19365272: "Images are too big", when it stood as
+       tall as the room over the title and ran off the right edge). */
+    .face.a .shot { flex: none; margin: 0 0 18px; pointer-events: none; }
+    .face.a .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #0b1b22; object-fit: cover; object-position: left top; box-shadow: 0 6px 24px #0003; }
     .face.b .name { font-size: 30px; line-height: 1; letter-spacing: -0.035em; margin: 0 0 10px; }
     .face.b .blurb { font-size: 17px; line-height: 1.35; max-width: none; }
     .face.b .links { margin: 16px 0 0; }
