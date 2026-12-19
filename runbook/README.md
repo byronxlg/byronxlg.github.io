@@ -3,7 +3,7 @@ project: projects-page
 tier: 3
 owner: byron
 lifecycle: production
-reviewed: 2026-12-19
+reviewed: 2026-12-20
 ---
 
 # projects-page runbook
@@ -59,6 +59,7 @@ it is red: [diagnose.md](diagnose.md).
 | [health-check.md](health-check.md) | How to tell it's working |
 | [diagnose.md](diagnose.md) | How to find what's wrong |
 | [escalation.md](escalation.md) | Who to tell |
+| [loops.md](loops.md) | How far an agent may go here |
 
 Reference: [../CLAUDE.md](../CLAUDE.md) (why this repo is generated, and where the source is).
 
