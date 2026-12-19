@@ -5,7 +5,7 @@ deploy_path: generated-and-pushed-by-management
 rollback_minutes: 20
 ---
 
-# Updates
+# How to release it
 
 There is no change to make in this repo. `bin/fleet page --push` in `byronxlg/management`
 renders the page and commits it here as `fleet page: registry or state changed`, every tick;
@@ -51,11 +51,3 @@ broken and the fix in management is not immediate.
 | Pages HTTPS certificate | renews itself; checked at the weekly fleet review | `gh api repos/byronxlg/byronxlg.github.io/pages -q .https_certificate` | `state: approved`, `expires_at` in the future |
 | Apex A records against GitHub's published Pages addresses | yearly, or when GitHub announces a change | PR in `byronxlg/pdw` `infra/main.tf`, apply workflow | `dig +short byronxlg.com A` |
 | The `page:` blocks (blurbs going stale) | at the weekly fleet review | edit `projects.yaml` in management | the cards read true |
-
-## Things that are risky to change
-
-- The `CNAME` file: it is rewritten by every render from `PAGE_DOMAIN` in `bin/fleet`. Removing
-  it there unsets the custom domain and the certificate has to be re-approved.
-- `.nojekyll`: without it Pages runs Jekyll over the generated files.
-- Anything hand-committed at the repo root: `_push_if_changed` commits with `git add -A`, so a
-  stray file here is published, and `index.html`, `CNAME` and `assets/**` are overwritten.

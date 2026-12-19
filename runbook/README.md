@@ -85,12 +85,15 @@ registry or the template is wrong: fix it in management and let the next tick pu
 
 ## Files
 
-| Question | File |
+| File | |
 | --- | --- |
-| How does a change reach the live page, how do I roll back? | [updates.md](updates.md) |
-| Why is this repo generated, and where is the source? | [../CLAUDE.md](../CLAUDE.md) |
+| [change.md](change.md) | How to make a change |
+| [deploy.md](deploy.md) | How to release it |
+| [escalation.md](escalation.md) | Who to tell |
 
-Tier 3 does not carry `health.md`, `recovery.md`, `dependencies.md` or `incidents/`; the
+Reference: [../CLAUDE.md](../CLAUDE.md) (why this repo is generated, and where the source is).
+
+Tier 3 does not carry `health-check.md`, `diagnose.md`, `dependencies.md` or `incidents/`; the
 objectives table and the recovery steps above are the whole of it.
 
 ## Schedules
