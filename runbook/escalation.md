@@ -28,4 +28,4 @@ severity scale and the re-ping cadence are in management `docs/standard.md` and
 
 A page that serves an earlier render for less than 6 h (a Pages deploy still on its way; the
 probe stays green). One failing probe: the project is suspect and only a second failing tick
-turns it red. The steps for a red probe are in [README.md](README.md#recovery).
+turns it red. The steps for a red probe are in [diagnose.md](diagnose.md).
