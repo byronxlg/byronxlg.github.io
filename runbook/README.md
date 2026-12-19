@@ -3,7 +3,7 @@ project: projects-page
 tier: 3
 owner: byron
 lifecycle: production
-reviewed: 2026-11-30
+reviewed: 2026-12-19
 ---
 
 # projects-page runbook
@@ -20,7 +20,7 @@ alive, and nothing depends on it. "Live" means the profile returns 200 and the p
 ## Where it runs
 
 GitHub Pages, user site for `byronxlg`, `build_type: legacy` from `main` at `/`, custom domain
-`byronxlg.com` with HTTPS enforced (certificate renews to 2026-12-21). DNS is owned by
+`byronxlg.com` with HTTPS enforced (the certificate renews itself; H5 in health-check.md). DNS is owned by
 `byronxlg/pdw` `infra/main.tf`: four apex A records at GitHub's Pages addresses and `www` as a
 CNAME to `byronxlg.github.io`. The `CNAME` file is written by the render, so the custom domain
 survives a republish. Project sites under the same domain (`/solar-system/`, `/skillfold/`) are
@@ -47,41 +47,8 @@ page is regenerated from the registry, so nothing here is worth restoring.
 No off-host monitor, and none is required at tier 3. The probe is a network probe, so one
 failing tick marks the project suspect and only the second one turns it red (G27, G35).
 
-A page that serves an earlier render is up, and the probe says so (`N render(s) behind for
-1h35m (Pages deploy pending)`, green). On 2026-10-05 GitHub Actions was out for hours, the page
-sat five renders behind and the board said `DOWN page` for a page that opened fine (management
-G82). Red now means one of three things, and the reason on the line says which: unreachable
-or not 200; serving bytes that were never committed here; or behind the committed page for
-more than 6 h, by which time the deploy is broken rather than slow.
-
-## Recovery
-
-The probe is red: the page is gone, is not a page committed here, or has been behind for more
-than 6 h. In order:
-
-1. `curl -sI https://byronxlg.com/` - not 200 means Pages, DNS or the certificate, not content.
-   `gh api repos/byronxlg/byronxlg.github.io/pages` shows `status`, `cname`, `https_enforced`
-   and the certificate state. A `cname` that has gone empty means a render pushed without the
-   `CNAME` file: re-run `bin/fleet page --push` in management, which writes it every time.
-2. `gh run list --repo byronxlg/byronxlg.github.io --limit 5` - a failed or missing
-   `pages-build-deployment` is the deploy. Re-run it (`gh run rerun <id>`) or push an empty
-   change by running `bin/fleet page --push` again.
-   Runs that are queued for many minutes, or `cancelled` one after another, mean GitHub
-   Actions is slow (https://www.githubstatus.com/): a push cancels the deploy in flight for
-   the commit before it, and on 2026-10-05 the tick's own 20-minute pushes kept doing that
-   until the page was red. `bin/fleet page --push` now waits while a deploy is queued or
-   running, up to 60 min, so the fix is to wait; do not push by hand to hurry it. The probe
-   stays green through this for 6 h; red with "behind the committed page" means it has
-   lasted longer than that and a run needs re-running once Actions is back.
-3. Content differs but both are healthy: the push failed while the commit landed locally.
-   `git -C ~/repos/byronxlg.github.io status` and `git log --oneline -3 origin/main..HEAD`;
-   push it.
-4. DNS: `dig +short byronxlg.com A` must be the four `185.199.10[8-11].153` addresses. They are
-   Terraform in `byronxlg/pdw` `infra/main.tf` - fix there through the apply workflow, never by
-   hand in Cloudflare.
-
-Nothing here is restored by editing this repo. If the content is wrong rather than missing, the
-registry or the template is wrong: fix it in management and let the next tick publish.
+What green and red mean on the probe's line: [health-check.md](health-check.md). What to do when
+it is red: [diagnose.md](diagnose.md).
 
 ## Files
 
@@ -89,12 +56,13 @@ registry or the template is wrong: fix it in management and let the next tick pu
 | --- | --- |
 | [change.md](change.md) | How to make a change |
 | [deploy.md](deploy.md) | How to release it |
+| [health-check.md](health-check.md) | How to tell it's working |
+| [diagnose.md](diagnose.md) | How to find what's wrong |
 | [escalation.md](escalation.md) | Who to tell |
 
 Reference: [../CLAUDE.md](../CLAUDE.md) (why this repo is generated, and where the source is).
 
-Tier 3 does not carry `health-check.md`, `diagnose.md`, `dependencies.md` or `incidents/`; the
-objectives table and the recovery steps above are the whole of it.
+Tier 3 does not carry `dependencies.md` or `incidents/`.
 
 ## Schedules
 
